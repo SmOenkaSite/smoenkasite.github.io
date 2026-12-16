@@ -5,5 +5,5 @@ window.SMOLENKA = {
   telegram:  "https://t.me/EpoxyArt2311",
   max:       "",
   instagram: "https://www.instagram.com/smolen.ka.2311",
-  gallery:   ""
+  gallery:   "https://smoenkasite.github.io/gallery/"
 };

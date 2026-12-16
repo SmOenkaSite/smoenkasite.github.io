@@ -1,74 +1,75 @@
 'use strict';
 const byId=id=>document.getElementById(id);
-const grid=byId('grid'),filters=byId('filters'),viewer=document.querySelector('dialog'),stage=byId('stage');
+const grid=byId('grid'),filters=byId('filters'),viewer=document.querySelector('dialog'),stage=byId('stage'),thumbs=byId('thumbs');
 for(const a of document.querySelectorAll('[data-social]')){
  const url=window.SMOLENKA?.[a.dataset.social];
  if(url?.startsWith('https://'))a.href=url;
 }
-const works=window.works || [];
-const categories=[...new Set(works.map(w=>w.category).filter(Boolean))];
-let list=[],index=0;
-function node(tag,cls,txt){
- const el=document.createElement(tag);el.className=cls;
- if(txt)el.textContent=txt;
- return el;
-}
-function render(category){
+const works=window.works||[];
+const categoryList=['Все работы',...new Set(works.map(w=>w.category))];
+let work=null,index=0,opener=null;
+function node(tag,cls='',txt=''){const e=document.createElement(tag);e.className=cls;e.textContent=txt;return e;}
+function render(cat){
  grid.replaceChildren();
- for(const button of filters.children)button.setAttribute('aria-pressed',String(button.textContent===category));
- list=[];
- for(const work of works){
-  if(category!=='Все'&&category!==work.category)continue;
-  const start=list.length;
-  work.media.forEach(file=>list.push({file,work}));
-  const card=node('button','tile'),frame=node('span','frame'),img=node('img','');
-  img.alt='';img.src=work.cover;img.decoding='async';if(grid.childElementCount>3)img.loading='lazy';
-  if(work.focus)img.style.objectPosition=work.focus;
-  frame.append(img);
-  const video=work.media.some(isVideo);
-  if(video||work.media.length>1)frame.append(node('span','tag',video?'▶ Видео':'1 / '+work.media.length));
-  card.append(frame,node('span','caption',work.title));
-  card.onclick=()=>{viewer.showModal();show(start)};
+ for(const button of filters.children)button.setAttribute('aria-pressed',String(button.dataset.category===cat));
+ for(const item of works.filter(w=>cat===categoryList[0]||w.category===cat)){
+  const card=node('button','tile'),frame=node('span','frame'),im=node('img'),label=node('span','eyebrow',item.category);
+  card.type='button';card.dataset.id=item.id;card.setAttribute('aria-haspopup','dialog');
+  im.alt='';im.src=item.cover;im.decoding='async';if(grid.childElementCount>2)im.loading='lazy';
+  frame.append(im,node('span','tag',item.media.length+' фото'));
+  card.append(frame,label,node('span','caption',item.title));
+  card.onclick=()=>open(item,card);
   grid.append(card);
  }
 }
-function isVideo(file){return /\.(mp4|webm)$/i.test(file)}
-function clearStage(){
- const old=stage.querySelector('video');
- if(old){old.pause();old.removeAttribute('src');old.load()}
- stage.replaceChildren();
+function open(item,card){
+ work=item;opener=card;
+ byId('name').textContent=item.title;
+ byId('work-desc').textContent=item.description;
+ byId('work-category').textContent=item.category;
+ byId('contact-work').href=window.SMOLENKA?.telegram||'https://t.me/EpoxyArt2311';
+ thumbs.replaceChildren();
+ item.media.forEach((f,i)=>{
+  const b=node('button','thumb'),im=node('img');b.type='button';im.alt='';im.src=f.src;im.loading='lazy';
+  b.title=f.alt;b.setAttribute('aria-label',(i+1)+'. '+f.alt);
+  b.append(im);b.onclick=()=>show(i);thumbs.append(b);
+ });
+ viewer.showModal();show(0);byId('close').focus({preventScroll:true});
 }
-function show(i){
- clearStage();index=(i+list.length)%list.length;
- const {file,work}=list[index],video=isVideo(file);
- const el=document.createElement(video?'video':'img');
- if(video){el.controls=true;el.playsInline=true;el.preload='metadata';el.poster=work.cover;el.setAttribute('aria-label',work.title)}
- else el.alt=work.title;
- el.onerror=()=>{if(stage.contains(el))stage.replaceChildren(node('p','','Не удалось открыть файл'))};
- el.src=file;stage.append(el);
- byId('name').textContent=work.title;
- byId('position').textContent=(index+1)+' / '+list.length;
- byId('prev').disabled=byId('next').disabled=list.length===1;
+function show(next){
+ if(!work)return;
+ index=(next+work.media.length)%work.media.length;
+ const f=work.media[index],im=node('img');
+ im.src=f.src;im.alt=f.alt;im.width=f.w;im.height=f.h;im.decoding='async';
+ im.onerror=()=>{if(stage.contains(im))stage.replaceChildren(node('p','error-note','Не удалось открыть фото.'))};
+ stage.replaceChildren(im);
+ byId('photo-label').textContent=f.alt;
+ byId('position').textContent=(index+1)+' / '+work.media.length;
+ byId('prev').disabled=byId('next').disabled=work.media.length<2;
+ for(const [i,b] of [...thumbs.children].entries())b.setAttribute('aria-current',i===index?'true':'false');
+ const t=thumbs.children[index];
+ if(t)thumbs.scrollLeft=Math.max(0,t.offsetLeft-thumbs.offsetLeft-(thumbs.clientWidth-t.clientWidth)/2);
+ const upcoming=work.media[(index+1)%work.media.length];if(upcoming!==f){const preload=new Image();preload.src=upcoming.src;}
 }
 byId('prev').onclick=()=>show(index-1);
 byId('next').onclick=()=>show(index+1);
 byId('close').onclick=()=>viewer.close();
-viewer.onclose=clearStage;
+viewer.onclose=()=>{stage.replaceChildren();thumbs.replaceChildren();work=null;opener?.focus({preventScroll:true});};
 viewer.onkeydown=e=>{
- if(e.target.tagName==='VIDEO')return;
- if(e.key==='ArrowRight')show(index+1);
- if(e.key==='ArrowLeft')show(index-1);
+ if(!['ArrowLeft','ArrowRight'].includes(e.key))return;
+ e.preventDefault();show(index+(e.key==='ArrowRight'?1:-1));
 };
-let touch;
-stage.ontouchstart=e=>{touch=e.touches.length===1?e.touches[0]:null};
+let startPoint;
+stage.ontouchstart=e=>{startPoint=e.touches.length===1?e.touches[0]:null};
+stage.ontouchcancel=()=>{startPoint=null};
 stage.ontouchend=e=>{
- if(!touch||e.target.tagName==='VIDEO'||window.visualViewport?.scale>1)return;
- const t=e.changedTouches[0],x=t.clientX-touch.clientX,y=t.clientY-touch.clientY;
+ if(!startPoint||window.visualViewport?.scale>1)return;
+ const t=e.changedTouches[0],x=t.clientX-startPoint.clientX,y=t.clientY-startPoint.clientY;
  if(Math.abs(x)>Math.max(52,1.5*Math.abs(y)))show(index+(x<0?1:-1));
- touch=null;
+ startPoint=null;
 };
-if(categories.length>1)for(const category of ['Все',...categories]){
- const b=node('button','',category);b.onclick=()=>render(category);filters.append(b);
+for(const category of categoryList){
+ const b=node('button','',category);b.type='button';b.dataset.category=category;b.onclick=()=>render(category);filters.append(b);
 }
 byId('empty').hidden=works.length>0;
-render('Все');
+render(categoryList[0]);
