@@ -1,6 +1,53 @@
 <!doctype html>
 <html lang="ru">
 <head>
+<style id="interaction-guard">
+html, body, body * {
+  -webkit-user-select: none !important;
+  user-select: none !important;
+  -webkit-touch-callout: none !important;
+}
+img, svg, a { -webkit-user-drag: none; }
+::selection { background: transparent !important; color: inherit !important; }
+input, textarea, [contenteditable]:not([contenteditable="false"]),
+[contenteditable]:not([contenteditable="false"]) * {
+  -webkit-user-select: text !important;
+  user-select: text !important;
+  -webkit-touch-callout: default !important;
+}
+</style>
+<script>
+(() => {
+  if (window.__smolenkaInteractionGuard) return;
+  window.__smolenkaInteractionGuard = true;
+  if (!document.getElementById('interaction-guard')) {
+    const style = document.createElement('style');
+    style.id = 'interaction-guard';
+    style.textContent = "html, body, body * {\n  -webkit-user-select: none !important;\n  user-select: none !important;\n  -webkit-touch-callout: none !important;\n}\nimg, svg, a { -webkit-user-drag: none; }\n::selection { background: transparent !important; color: inherit !important; }\ninput, textarea, [contenteditable]:not([contenteditable=\"false\"]),\n[contenteditable]:not([contenteditable=\"false\"]) * {\n  -webkit-user-select: text !important;\n  user-select: text !important;\n  -webkit-touch-callout: default !important;\n}";
+    document.head.append(style);
+  }
+  const editable = target => {
+    const element = target instanceof Element ? target : target?.parentElement;
+    return Boolean(element && (element.isContentEditable || element.closest('input, textarea')));
+  };
+  const cancel = event => {
+    if (!editable(event.target)) event.preventDefault();
+  };
+  for (const type of ['selectstart','copy','cut','dragstart','contextmenu']) {
+    document.addEventListener(type, cancel, true);
+  }
+  document.addEventListener('keydown', event => {
+    if ((event.ctrlKey || event.metaKey) && !event.altKey && !editable(event.target)
+        && (['KeyA','KeyC','KeyX'].includes(event.code) || /^[acx]$/i.test(event.key))) {
+      event.preventDefault();
+    }
+  }, true);
+  document.addEventListener('selectionchange', () => {
+    const selection = document.getSelection();
+    if (selection && !selection.isCollapsed && !editable(selection.anchorNode)) selection.removeAllRanges();
+  });
+})();
+</script>
 <meta charset="UTF-8">
 <meta name="color-scheme" content="only light">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -89,7 +136,7 @@ body,button{color-scheme:only light}
 </section>
 </main>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="links.js"></script>
+<script src="links.js?v=guard2"></script>
 <script>
 'use strict';
 function activateLinks(config){
