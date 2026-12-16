@@ -115,25 +115,82 @@ window.works = [
     "title": "Свадебное панно «Владислав и Дарья»",
     "category": "Свадебные заказы",
     "description": "Именное панно с календарём и выделенной датой свадьбы. Светлая основа, прозрачный фигурный край с золотистыми вкраплениями и отдельная подставка.",
-    "cover": "photos/wedding-vd-cover.webp",
+    "cover": "photos/vk-wedding-vd-01.webp",
     "media": [
       {
-        "src": "photos/wedding-vd-01.webp",
-        "alt": "Панно с именами Владислава и Дарьи на подставке",
-        "w": 758,
-        "h": 1300
+        "src": "photos/vk-wedding-vd-01.webp",
+        "alt": "Свадебное панно на подставке",
+        "w": 640,
+        "h": 853
       },
       {
-        "src": "photos/wedding-vd-02.webp",
-        "alt": "Панно под углом: прозрачный край и декоративные детали",
-        "w": 756,
-        "h": 1016
+        "src": "photos/vk-wedding-vd-02.webp",
+        "alt": "Прозрачный край панно и золотистые детали",
+        "w": 640,
+        "h": 853
       },
       {
-        "src": "photos/wedding-vd-03.webp",
-        "alt": "Надпись и золотистые детали крупным планом",
-        "w": 736,
-        "h": 432
+        "src": "photos/vk-wedding-vd-03.webp",
+        "alt": "Календарь с отмеченной датой крупным планом",
+        "w": 640,
+        "h": 853
+      }
+    ]
+  },
+  {
+    "id": "mineral-clock",
+    "title": "Часы с синим фигурным циферблатом",
+    "category": "Декор",
+    "description": "Рельефный фигурный циферблат с золотистыми стрелками и деталями.",
+    "cover": "photos/vk-mineral-clock-cover.webp",
+    "media": [
+      {
+        "src": "photos/vk-mineral-clock-01.webp",
+        "alt": "Часы с синим циферблатом на подставке",
+        "w": 640,
+        "h": 853
+      },
+      {
+        "src": "photos/vk-mineral-clock-02.webp",
+        "alt": "Боковой ракурс фигурного циферблата",
+        "w": 640,
+        "h": 873
+      },
+      {
+        "src": "photos/vk-mineral-clock-03.webp",
+        "alt": "Циферблат в другом освещении",
+        "w": 640,
+        "h": 853
+      }
+    ]
+  },
+  {
+    "id": "emerald-clock",
+    "title": "Часы «Изумруд и перламутр»",
+    "category": "Декор",
+    "description": "Круглый циферблат с изумрудными и светлыми переливами, золотистыми контурами и римскими цифрами.",
+    "cover": "photos/vk-emerald-clock-cover.webp",
+    "media": [
+      {
+        "src": "photos/vk-emerald-clock-01.webp",
+        "alt": "Круглые часы с изумрудным и светлым рисунком",
+        "w": 960,
+        "h": 960
+      }
+    ]
+  },
+  {
+    "id": "cream-clock",
+    "title": "Светлые часы с бронзовыми акцентами",
+    "category": "Декор",
+    "description": "Сочетание кремовых переливов, блестящих акцентов и золотистых стрелок.",
+    "cover": "photos/vk-cream-clock-cover.webp",
+    "media": [
+      {
+        "src": "photos/vk-cream-clock-01.webp",
+        "alt": "Светлые круглые часы",
+        "w": 618,
+        "h": 1040
       }
     ]
   },
@@ -143,6 +200,12 @@ window.works = [
     "category": "Декор",
     "description": "Тёмный циферблат с золотистыми цифрами и деталями.",
     "media": [
+      {
+        "src": "photos/vk-gold-clock-01.webp",
+        "alt": "Тёмные часы с золотистыми деталями, общий вид",
+        "w": 591,
+        "h": 1280
+      },
       {
         "src": "photos/gold-clock-01.webp",
         "alt": "Часы в тёплом свете",
@@ -174,7 +237,7 @@ window.works = [
         "h": 1400
       }
     ],
-    "cover": "photos/gold-clock-01-cover.webp"
+    "cover": "photos/vk-gold-clock-cover.webp"
   },
   {
     "id": "black-tray",
@@ -216,6 +279,12 @@ window.works = [
     "description": "Рельеф листа крупным планом и пример сервировки.",
     "media": [
       {
+        "src": "photos/vk-leaf-tray-01.webp",
+        "alt": "Светлое фигурное блюдо в сервировке",
+        "w": 1069,
+        "h": 1280
+      },
+      {
         "src": "photos/leaf-tray-01.webp",
         "alt": "Блюдо в форме листа",
         "w": 900,
@@ -238,27 +307,33 @@ window.works = [
   },
   {
     "id": "oval-tray",
-    "title": "Светлый овальный поднос",
-    "category": "Подносы и блюда",
-    "description": "Компактный поднос без наполнения и два примера использования.",
+    "title": "Овальные интерьерные подставки",
+    "category": "Интерьерные подставки",
+    "description": "Подставки для мелочей и украшений. На фото есть светлый вариант и подборка пастельных цветов.",
     "media": [
       {
         "src": "photos/oval-tray-01.webp",
-        "alt": "Поднос с украшениями",
+        "alt": "Светлая подставка с украшениями",
         "w": 981,
         "h": 1150
       },
       {
         "src": "photos/oval-tray-02.webp",
-        "alt": "Поднос без наполнения",
+        "alt": "Подставка без украшений",
         "w": 1042,
         "h": 1150
       },
       {
         "src": "photos/oval-tray-03.webp",
-        "alt": "Поднос с флаконом",
+        "alt": "Подставка с флаконом",
         "w": 919,
         "h": 1150
+      },
+      {
+        "src": "photos/vk-oval-colors-01.webp",
+        "alt": "Овальные подставки в пастельных цветах",
+        "w": 582,
+        "h": 1123
       }
     ],
     "cover": "photos/oval-tray-01-cover.webp"
@@ -317,6 +392,12 @@ window.works = [
     "category": "Декор",
     "description": "Разные формы и варианты с синим, бирюзовым и белым рисунком.",
     "media": [
+      {
+        "src": "photos/vk-blue-decor-01.webp",
+        "alt": "Круглая подставка с рисунком волны в интерьере",
+        "w": 591,
+        "h": 1280
+      },
       {
         "src": "photos/blue-decor-01.webp",
         "alt": "Круглый декор с рисунком волны",
@@ -378,31 +459,31 @@ window.works = [
     "description": "Цветочные детали на тёмном фоне: большой элемент и круглые варианты.",
     "media": [
       {
-        "src": "photos/floral-set-01.webp",
-        "alt": "Элементы набора вместе",
-        "w": 900,
-        "h": 1202
+        "src": "photos/vk-floral-set-01.webp",
+        "alt": "Набор с цветами: большой и круглый элементы",
+        "w": 640,
+        "h": 853
       },
       {
-        "src": "photos/floral-set-02.webp",
-        "alt": "Большой элемент крупным планом",
-        "w": 787,
-        "h": 1400
+        "src": "photos/vk-floral-set-02.webp",
+        "alt": "Фигурный край большого элемента",
+        "w": 640,
+        "h": 853
       },
       {
-        "src": "photos/floral-set-03.webp",
-        "alt": "Круглый вариант",
-        "w": 787,
-        "h": 1400
+        "src": "photos/vk-floral-set-03.webp",
+        "alt": "Цветочный рисунок круглого элемента крупным планом",
+        "w": 640,
+        "h": 853
       },
       {
-        "src": "photos/floral-set-04.webp",
-        "alt": "Набор сбоку",
-        "w": 900,
-        "h": 1202
+        "src": "photos/vk-floral-set-04.webp",
+        "alt": "Изделие под другим углом",
+        "w": 640,
+        "h": 853
       }
     ],
-    "cover": "photos/floral-set-01-cover.webp"
+    "cover": "photos/vk-floral-set-cover.webp"
   },
   {
     "id": "holiday-deer",
@@ -607,5 +688,245 @@ window.works = [
       }
     ],
     "cover": "photos/decor-details-01-cover.webp"
+  },
+  {
+    "id": "gold-slot-stands",
+    "title": "Подставки с прорезью",
+    "category": "Интерьерные подставки",
+    "description": "Светлые, тёмные и синие варианты. Крупные кадры показывают прорезь и декоративные вкрапления.",
+    "cover": "photos/vk-gold-slot-stands-cover.webp",
+    "media": [
+      {
+        "src": "photos/vk-gold-slot-stands-01.webp",
+        "alt": "Несколько подставок с прорезью рядом",
+        "w": 640,
+        "h": 853
+      },
+      {
+        "src": "photos/vk-gold-slot-stands-02.webp",
+        "alt": "Тёмный вариант крупным планом",
+        "w": 640,
+        "h": 853
+      },
+      {
+        "src": "photos/vk-gold-slot-stands-03.webp",
+        "alt": "Светлая подставка сбоку",
+        "w": 1080,
+        "h": 810
+      },
+      {
+        "src": "photos/vk-gold-slot-stands-04.webp",
+        "alt": "Светлые и тёмный варианты",
+        "w": 640,
+        "h": 853
+      }
+    ]
+  },
+  {
+    "id": "inscription-stand",
+    "title": "Тёмная подставка с надписью",
+    "category": "Интерьерные подставки",
+    "description": "Прямоугольная подставка с золотистой надписью и растительными деталями.",
+    "cover": "photos/vk-inscription-stand-cover.webp",
+    "media": [
+      {
+        "src": "photos/vk-inscription-stand-01.webp",
+        "alt": "Подставка с надписью без аксессуаров",
+        "w": 640,
+        "h": 853
+      },
+      {
+        "src": "photos/vk-inscription-stand-02.webp",
+        "alt": "Растительный рисунок и край подставки",
+        "w": 640,
+        "h": 853
+      },
+      {
+        "src": "photos/vk-inscription-stand-03.webp",
+        "alt": "Подставка с аксессуарами",
+        "w": 640,
+        "h": 853
+      },
+      {
+        "src": "photos/vk-inscription-stand-04.webp",
+        "alt": "Ещё один ракурс подставки в композиции",
+        "w": 640,
+        "h": 853
+      }
+    ]
+  },
+  {
+    "id": "red-inscription-stand",
+    "title": "Красная подставка с надписью",
+    "category": "Интерьерные подставки",
+    "description": "Красная смола с золотистой надписью и фигурным краем.",
+    "cover": "photos/vk-red-inscription-stand-cover.webp",
+    "media": [
+      {
+        "src": "photos/vk-red-inscription-stand-01.webp",
+        "alt": "Красная подставка с золотистой надписью",
+        "w": 1080,
+        "h": 1170
+      },
+      {
+        "src": "photos/vk-red-inscription-stand-02.webp",
+        "alt": "Подставка в композиции с украшениями",
+        "w": 640,
+        "h": 941
+      }
+    ]
+  },
+  {
+    "id": "blue-oval-stand",
+    "title": "Бирюзовая овальная подставка",
+    "category": "Интерьерные подставки",
+    "description": "Бирюзовая поверхность и блестящий кант. Украшения на фото показывают масштаб.",
+    "cover": "photos/vk-blue-oval-stand-cover.webp",
+    "media": [
+      {
+        "src": "photos/vk-blue-oval-stand-01.webp",
+        "alt": "Бирюзовая овальная подставка с жемчужной нитью",
+        "w": 1280,
+        "h": 591
+      }
+    ]
+  },
+  {
+    "id": "blue-rectangle-stand",
+    "title": "Синяя прямоугольная подставка",
+    "category": "Интерьерные подставки",
+    "description": "Прозрачная сине-зелёная поверхность с фигурными вкраплениями и скруглёнными углами.",
+    "cover": "photos/vk-blue-rectangle-stand-cover.webp",
+    "media": [
+      {
+        "src": "photos/vk-blue-rectangle-stand-01.webp",
+        "alt": "Синяя прямоугольная подставка крупным планом",
+        "w": 640,
+        "h": 854
+      }
+    ]
+  },
+  {
+    "id": "sea-serving-board",
+    "title": "Доска с морской волной",
+    "category": "Подносы и блюда",
+    "description": "Прямоугольная доска с переходом от светлого к глубокому синему. На фото виден рельеф волны.",
+    "cover": "photos/vk-sea-serving-board-01.webp",
+    "media": [
+      {
+        "src": "photos/vk-sea-serving-board-01.webp",
+        "alt": "Доска с морской волной без наполнения",
+        "w": 360,
+        "h": 480
+      },
+      {
+        "src": "photos/vk-sea-serving-board-02.webp",
+        "alt": "Доска с морской волной в сервировке",
+        "w": 640,
+        "h": 853
+      }
+    ]
+  },
+  {
+    "id": "mini-vases",
+    "title": "Мини-вазы в пастельных тонах",
+    "category": "Декор",
+    "description": "Несколько форм и цветов рядом, в том числе белый, голубой и розовый.",
+    "cover": "photos/vk-mini-vases-cover.webp",
+    "media": [
+      {
+        "src": "photos/vk-mini-vases-01.webp",
+        "alt": "Коллекция мини-ваз с сухоцветами",
+        "w": 614,
+        "h": 1137
+      }
+    ]
+  },
+  {
+    "id": "easter-eggs",
+    "title": "Пасхальные фигурки",
+    "category": "Сезонный декор",
+    "description": "Светлые и голубые фигурки яиц с бантами и рельефными деталями.",
+    "cover": "photos/vk-easter-eggs-cover.webp",
+    "media": [
+      {
+        "src": "photos/vk-easter-eggs-01.webp",
+        "alt": "Светлые и голубые пасхальные фигурки",
+        "w": 1280,
+        "h": 591
+      }
+    ]
+  },
+  {
+    "id": "spring-gift-sets",
+    "title": "Светлые подарочные наборы",
+    "category": "Декор",
+    "description": "Два варианта композиции в коробке: светлый и с голубыми деталями.",
+    "cover": "photos/vk-spring-gift-sets-cover.webp",
+    "media": [
+      {
+        "src": "photos/vk-spring-gift-sets-01.webp",
+        "alt": "Бело-голубой набор в коробке",
+        "w": 1280,
+        "h": 591
+      },
+      {
+        "src": "photos/vk-spring-gift-sets-02.webp",
+        "alt": "Светлый набор в коробке",
+        "w": 1280,
+        "h": 590
+      }
+    ]
+  },
+  {
+    "id": "sculptural-decor",
+    "title": "Фигурный декор на подставках",
+    "category": "Декор",
+    "description": "Цветочные и рельефные формы на овальных и фигурных основаниях.",
+    "cover": "photos/vk-sculptural-decor-cover.webp",
+    "media": [
+      {
+        "src": "photos/vk-sculptural-decor-01.webp",
+        "alt": "Цветочные и рельефные формы на овальных подставках",
+        "w": 1280,
+        "h": 591
+      },
+      {
+        "src": "photos/vk-sculptural-decor-02.webp",
+        "alt": "Светлые и пастельные фигурные варианты",
+        "w": 1280,
+        "h": 591
+      }
+    ]
+  },
+  {
+    "id": "gold-edge-rosette",
+    "title": "Прозрачная розетка с золотистым краем",
+    "category": "Интерьерные подставки",
+    "description": "Рельефный рисунок прозрачной подставки и блестящие детали по краю.",
+    "cover": "photos/vk-gold-edge-rosette-cover.webp",
+    "media": [
+      {
+        "src": "photos/vk-gold-edge-rosette-01.webp",
+        "alt": "Прозрачная розетка с рельефом и золотистым краем",
+        "w": 640,
+        "h": 854
+      }
+    ]
+  },
+  {
+    "id": "dark-oval-stand",
+    "title": "Тёмная овальная подставка",
+    "category": "Интерьерные подставки",
+    "description": "Тёмный овальный вариант с золотистыми вкраплениями.",
+    "cover": "photos/vk-dark-oval-stand-cover.webp",
+    "media": [
+      {
+        "src": "photos/vk-dark-oval-stand-01.webp",
+        "alt": "Тёмная овальная подставка крупным планом",
+        "w": 640,
+        "h": 853
+      }
+    ]
   }
 ];
