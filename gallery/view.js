@@ -8,11 +8,15 @@ for(const a of document.querySelectorAll('[data-social]')){
 const works=window.works||[];
 const categoryList=['Все работы',...new Set(works.map(w=>w.category))];
 let work=null,index=0,opener=null;
+const bag=works.find(item=>item.id==='beaded-bag');
+const featured=byId('featured-bag'),featuredOpen=byId('featured-open'),featuredOrder=byId('featured-order');
+if(bag)featuredOpen.onclick=()=>open(bag,featuredOpen);
 function node(tag,cls='',txt=''){const e=document.createElement(tag);e.className=cls;e.textContent=txt;return e;}
 function render(cat){
  grid.replaceChildren();
+ featured.hidden=!bag||cat!==categoryList[0];
  for(const button of filters.children)button.setAttribute('aria-pressed',String(button.dataset.category===cat));
- for(const item of works.filter(w=>cat===categoryList[0]||w.category===cat)){
+ for(const item of works.filter(w=>cat===categoryList[0]?w!==bag:w.category===cat)){
   const card=node('button','tile'),frame=node('span','frame'),im=node('img'),label=node('span','eyebrow',item.category);
   card.type='button';card.dataset.id=item.id;card.setAttribute('aria-haspopup','dialog');
   im.alt='';im.src=item.cover;im.decoding='async';if(grid.childElementCount>2)im.loading='lazy';
@@ -27,7 +31,9 @@ function open(item,card){
  byId('name').textContent=item.title;
  byId('work-desc').textContent=item.description;
  byId('work-category').textContent=item.category;
- byId('contact-work').href=window.SMOLENKA?.telegram||'https://t.me/EpoxyArt2311';
+ const contact=byId('contact-work');
+ contact.href=item===bag?featuredOrder.href:window.SMOLENKA?.telegram||'https://t.me/EpoxyArt2311';
+ contact.textContent=item===bag?'Заказать сумку':'Спросить об изделии';
  thumbs.replaceChildren();
  item.media.forEach((f,i)=>{
   const b=node('button','thumb'),im=node('img');b.type='button';im.alt='';im.src=f.src;im.loading='lazy';

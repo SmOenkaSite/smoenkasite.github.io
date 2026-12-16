@@ -107,3 +107,25 @@ dialog[open]{display:flex;flex-direction:column}
  .work-aside{padding-bottom:env(safe-area-inset-bottom)}
  #work-desc{margin:9px 0 12px}
 }
+
+
+/* Featured handmade bag */
+.featured{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);margin:0 0 34px;border:1px solid #d5b982;border-radius:20px;overflow:hidden;background:#fbecd1}
+.featured[hidden]{display:none}
+.featured-photo{position:relative;display:block;width:100%;height:clamp(355px,41vw,505px);overflow:hidden;background:#e8dfd0}
+.featured-photo img{width:100%;height:100%;object-fit:contain;display:block}
+.featured-view{position:absolute;bottom:15px;left:15px;background:#fff8ebe8;color:var(--green);font-weight:700;font-size:.81rem;padding:9px 13px;border-radius:99px}
+.featured-copy{align-self:center;padding:clamp(26px,4vw,60px);min-width:0}
+.featured-badge{display:inline-block;background:var(--green);border:1px solid #b99861;color:#fff4dc;border-radius:100px;padding:8px 14px;font-size:.83rem;font-weight:700;letter-spacing:.07em}
+.featured h2{color:var(--brown);font:400 clamp(38px,5.6vw,74px)/.97 C,Georgia,serif;margin:16px 0 13px;letter-spacing:-.025em}
+.featured-copy p{font-size:1rem;line-height:1.55;max-width:29ch;margin:0 0 20px}
+.featured-order{font-size:1rem;padding:13px 22px}
+.featured-channel{display:block;color:#664924;font-size:.82rem;margin-top:8px}
+@media(max-width:660px){
+ .featured{grid-template-columns:minmax(0,1fr);margin-bottom:23px;border-radius:13px}
+ .featured-photo{height:clamp(275px,86vw,410px)}
+ .featured-copy{padding:18px 17px 19px}
+ .featured h2{margin:11px 0 8px;font-size:clamp(36px,10vw,52px)}
+ .featured-copy p{max-width:100%;margin-bottom:13px}
+ .featured-view{bottom:9px;left:9px}
+}

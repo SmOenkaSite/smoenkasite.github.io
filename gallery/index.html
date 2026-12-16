@@ -4,8 +4,8 @@
 <title>Галерея работ Ольги · СмОленька</title>
 <meta name="description" content="Авторские изделия Ольги из эпоксидной смолы. Фотографии изделий мастерской «СмОленька».">
 <meta name="theme-color" content="#fff3de"><meta name="color-scheme" content="only light">
-<link rel="icon" href="logo.svg"><link rel="stylesheet" href="style.css?v=2">
-<script defer src="../links.js?v=2"></script><script defer src="works.js?v=2"></script><script defer src="view.js?v=2"></script>
+<link rel="icon" href="logo.svg"><link rel="stylesheet" href="style.css?v=bag1">
+<script defer src="../links.js?v=2"></script><script defer src="works.js?v=2"></script><script defer src="view.js?v=bag1"></script>
 </head>
 <body>
 <header>
@@ -20,7 +20,21 @@
 <div class="intro"><div class="deco">✦</div><h1>Галерея <em>работ</em></h1>
 <p>Авторские изделия Ольги</p></div>
 </header>
-<main><div id="filters" aria-label="Категории" role="group"></div>
+<main>
+<section id="featured-bag" class="featured" aria-labelledby="featured-title">
+ <button class="featured-photo" id="featured-open" type="button" aria-label="Посмотреть фотографии сумки из бусин" aria-haspopup="dialog">
+  <img src="photos/beaded-bag-01.webp" alt="Плетёная сумка из бусин" fetchpriority="high" decoding="async">
+  <span class="featured-view">Смотреть фото</span>
+ </button>
+ <div class="featured-copy">
+  <span class="featured-badge">ХИТ ПРОДАЖ!!!</span>
+  <h2 id="featured-title">Сумка из бусин</h2>
+  <p>Плетёная сумка ручной работы. Наличие и стоимость уточняйте в мастерской.</p>
+  <a id="featured-order" class="work-contact featured-order" href="https://t.me/EpoxyArt2311?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BA%D0%B0%D0%B7%D0%B0%D1%82%D1%8C%20%D1%81%D1%83%D0%BC%D0%BA%D1%83%20%D0%B8%D0%B7%20%D0%B1%D1%83%D1%81%D0%B8%D0%BD%20%D0%B8%D0%B7%20%D0%B2%D0%B0%D1%88%D0%B5%D0%B9%20%D0%B3%D0%B0%D0%BB%D0%B5%D1%80%D0%B5%D0%B8.%20%D0%9F%D0%BE%D0%B4%D1%81%D0%BA%D0%B0%D0%B6%D0%B8%D1%82%D0%B5%2C%20%D0%BF%D0%BE%D0%B6%D0%B0%D0%BB%D1%83%D0%B9%D1%81%D1%82%D0%B0%2C%20%D0%B5%D1%81%D1%82%D1%8C%20%D0%BB%D0%B8%20%D0%BE%D0%BD%D0%B0%20%D0%B2%20%D0%BD%D0%B0%D0%BB%D0%B8%D1%87%D0%B8%D0%B8%20%D0%B8%20%D1%81%D0%BA%D0%BE%D0%BB%D1%8C%D0%BA%D0%BE%20%D1%81%D1%82%D0%BE%D0%B8%D1%82%3F" target="_blank" rel="noopener noreferrer">Заказать сумку</a>
+  <span class="featured-channel">Написать в Telegram</span>
+ </div>
+</section>
+<div id="filters" aria-label="Категории" role="group"></div>
 <div id="grid"></div><noscript>Чтобы открыть фотографии и ракурсы изделий, включите JavaScript.</noscript>
 <section id="empty" hidden><p>Фотографии пока не загружены.</p></section>
 </main>
