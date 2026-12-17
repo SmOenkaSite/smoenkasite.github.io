@@ -31,7 +31,7 @@ if(hero){
  featuredOpen.onclick=()=>open(hero,featuredOpen);
  featuredOpen.setAttribute('aria-label','Посмотреть фотографии · '+hero.title);
  const pic=featuredOpen.querySelector('img');pic.src=hero.cover;pic.alt=hero.title;
- q('.featured-view').textContent=hero.media[0].visualization?'ИИ-визуализация · Смотреть серию':'Смотреть серию';
+ q('.featured-view').textContent='Смотреть серию';
  byId('featured-title').textContent=hero.title;
  q('.featured-badge').textContent=c.badge;q('.featured-badge').hidden=!c.badge;
  q('.featured-copy p').textContent=hero.promo||hero.description;
@@ -76,7 +76,7 @@ function show(next){
  im.src=f.src;im.alt=f.alt;im.width=f.w;im.height=f.h;im.decoding='async';
  im.onerror=()=>{if(stage.contains(im))stage.replaceChildren(node('p','error-note','Не удалось открыть фото.'))};
  stage.replaceChildren(im);
- byId("photo-label").textContent=f.visualization?"ИИ-визуализация · детали могут отличаться":f.alt;
+ byId("photo-label").textContent=f.visualization?f.alt+" · Детали уточняйте при заказе":f.alt;
  byId('position').textContent=(index+1)+' / '+work.media.length;
  byId('prev').disabled=byId('next').disabled=work.media.length<2;
  for(const [i,b] of [...thumbs.children].entries())b.setAttribute('aria-current',i===index?'true':'false');
