@@ -1,0 +1,448 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';manifest-src 'self';worker-src 'self'; script-src 'sha256-PSB6lCl5q9/A6yuX4pc9rq6R3vle7lATUrDtK7Tok9c=';style-src 'unsafe-inline';img-src 'self' blob: https://smoenkasite.github.io https://raw.githubusercontent.com;connect-src https://api.github.com;form-action 'none';base-uri 'none';object-src 'none'">
+<meta name="referrer" content="no-referrer"><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icon-192.png"><meta name="theme-color" content="#073f36"><title>СмОленька · Мастерская</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f4ed;color:#173b35;font:15px/1.48 system-ui,sans-serif}
+main{width:min(1200px,94%);margin:24px auto 110px}
+header{background:#0b4038;color:#fff4da;padding:15px 4%;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.brand,h1,h2{font:normal 32px Georgia,serif;margin:0 0 12px}.brand{margin:0 auto 0 0}h1{font-size:38px}h2{font-size:25px}p{margin:8px 0 15px}
+input,textarea,select,button,.btn{font:inherit;border:1px solid #d5d9cd;border-radius:12px;padding:11px 14px;color:inherit;background:white;width:100%;min-width:0}
+input:focus,textarea:focus,select:focus,button:focus-visible{outline:2px solid #b68744}
+button,.btn{width:auto;cursor:pointer;font-size:14px;font-weight:600;display:inline-block;text-decoration:none}
+button:hover,.btn:hover{border-color:#9c7945;box-shadow:0 2px 6px #4d381011}
+button:disabled{opacity:.42;cursor:default}
+.primary,.on{background:#0c5549;color:white;border-color:#0c5549}.gold{background:#f4d296;color:#38260c;border-color:#f4d296}
+.ghost{color:inherit;background:transparent;border-color:#ffffff55}.sub{color:#65736e;font-size:14px}.warn{color:#9e342c}
+a{color:#086351}header a{color:inherit}
+.box,.row,.card{background:#fffefa;border:1px solid #e8e1d3;border-radius:19px;padding:21px;margin:12px 0}
+.login{max-width:535px;margin:6vh auto;padding:30px;box-shadow:0 18px 60px #543a1410}
+label{display:block;font-weight:600;font-size:14px;margin:13px 0}
+label input,label select,label textarea{display:block;font-weight:400;margin-top:5px;font-size:16px}
+input[type=checkbox]{width:19px;height:19px;margin:0;accent-color:#096152}.check,.bar,nav,.row,.dock{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.check{margin:9px 0;font-weight:500}.grow{flex:1;min-width:150px}.bar{margin:10px 0}nav{margin:8px 0 28px}
+.row{padding:10px 14px;gap:15px}.row img{width:80px;height:80px;object-fit:contain;border-radius:12px;background:#f4efe6}
+b{overflow-wrap:anywhere}.pill{background:#efe2c4;color:#785827;border-radius:20px;padding:4px 11px;font-size:12px}
+.cols,.photos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}.photos{grid-template-columns:repeat(auto-fill,minmax(187px,1fr))}
+.card{padding:12px;margin:0}.card img,.preview img{width:100%;aspect-ratio:1;object-fit:contain;border-radius:10px;background:#f8f3ec}
+.preview{max-width:450px;margin:auto;text-align:center}.preview p{white-space:pre-line;overflow-wrap:anywhere}
+.dock{position:fixed;bottom:0;left:0;right:0;background:#113d36;color:white;padding:13px 4%;z-index:5;box-shadow:0 -4px 20px #0001}
+#msg{white-space:pre-line;overflow-wrap:anywhere}#notice{position:sticky;top:0;background:#ffe9ca;color:#722b10;z-index:9;padding:12px 4%;cursor:pointer;white-space:pre-line}#notice:empty,[hidden]{display:none!important}
+details{margin:15px 0}summary{cursor:pointer;font-weight:600}
+@media(max-width:720px){.cols{grid-template-columns:1fr;gap:0}.row{gap:7px}.box{padding:15px}.brand{font-size:25px}button,.btn{padding:10px}h1{font-size:31px}.photos{grid-template-columns:1fr 1fr;gap:7px}.card{padding:7px}.row img{width:56px;height:56px}.dock{font-size:12px}main{margin-bottom:160px}.card button{font-size:12px;padding:8px}.grow{min-width:128px}}
+
+header{background:#073f36;padding:13px 4%;gap:12px}
+.brand{display:flex;align-items:center;gap:7px}.brand img{border-radius:50%}
+.login,.install,.version{max-width:535px;margin:12px auto}
+.install{background:#f5e8ce;border-color:#e4c992}.install p{font-size:14px}
+.version{display:flex;align-items:center;justify-content:space-between;font-size:12px;color:#51655c;gap:10px}
+.version button{font-size:12px;background:none;border-color:#c8cebe;padding:8px 11px}
+#enter{width:100%;margin-bottom:10px;min-height:50px}
+#user{background:#f7f4ed;color:#436259}
+#pairFile{font-size:14px}
+#pairing{width:min(94%,535px)}
+.dock{padding-bottom:calc(12px + env(safe-area-inset-bottom))}
+@media(max-width:600px){main{margin-top:12px}.brand{font-size:23px}header a{font-size:13px}nav{flex-wrap:nowrap;overflow-x:auto;padding:6px 0;scrollbar-width:thin}nav button{white-space:nowrap}button{min-height:42px}
+.row{padding:10px}.row .grow{min-width:calc(100% - 72px)}
+.dock #msg{flex-basis:100%}.dock button{flex:1}
+#body .box{min-width:0}.photos .card label{font-size:12px}.photos .card input{padding:8px}
+}
+</style>
+<header><div class="brand"><img src="icon-192.png" width="46" height="46" alt=""> СмОленька</div><a href="https://smoenkasite.github.io/" target="_blank" rel="noopener">Визитка ↗</a><a href="https://smoenkasite.github.io/gallery/" target="_blank" rel="noopener">Галерея ↗</a><button id="pair" hidden class="ghost">Второе устройство</button><button id="lock" hidden class="ghost">Выйти</button></header>
+<div id="notice" role="alert"></div>
+<section id="pairing" hidden class="box login">
+<h2>Второе устройство</h2>
+<p>Введи текущий пароль ещё раз. Панель создаст зашифрованный файл для другого твоего устройства. Оно получит те же права публикации.</p>
+<label>Пароль панели<input id="verify" type="password" autocomplete="off"></label>
+<button class="primary" id="createPair">Подготовить файл</button> <button id="cancelPair">Закрыть</button>
+<div id="prepared" hidden>
+<label>Код переноса · введи на втором устройстве<output id="pairCode" style="display:block;letter-spacing:1px;font: bold 20px monospace;margin:14px 0;overflow-wrap:anywhere"></output></label>
+<a id="download" class="btn primary" download="SmOlenka-Access.json">Скачать файл доступа</a>
+<p>Передай файл напрямую. Код введи отдельно с этого экрана. На втором устройстве выбери «Подключить по файлу», задай пароль и проверь вход. Затем удали копии JSON.</p>
+</div>
+<p class="sub">Срок действия ключа общий. Файл и код вместе дают доступ до отзыва ключа. Для независимого отключения создай отдельный ключ на втором устройстве.</p>
+</section>
+<main><div class="box install" id="getting"><b>Мастерская на Android</b><p>В Chrome открой меню ⋮ → «Добавить на главный экран» → «Установить». Запускай с иконки телефона.</p><button class="primary" hidden id="install">Установить приложение</button></div>
+<div class="version"><span>v1.0.0 · <span id="upgrade">Подготовка…</span></span><button id="checkPatch">Проверить</button></div><section class="box login" id="login"><h1>Мастерская</h1>
+<p class="sub" id="help"></p>
+<label>Аккаунт мастерской<input id="user" readonly autocomplete="username" value="SmOenkaSite"></label>
+<label>Пароль панели<input id="pass" type="password" autocomplete="off" placeholder="От 14 символов"></label>
+<div id="setup"><label>Повтори пароль<input id="repeat" type="password" autocomplete="off"></label>
+<div id="receive">
+<label>Файл доступа с первого устройства<input id="pairFile" type="file" accept=".json,application/json"></label>
+<label>Код с экрана первого устройства<input id="code" type="password" autocomplete="off" placeholder="5 групп по 4 символа"></label>
+<p class="sub">В поле выше задай пароль панели для этого устройства. Можно использовать прежний. После входа удали файл доступа.</p>
+</div>
+</div>
+<button class="primary" id="enter">Войти</button> <button id="reset" hidden>Новая привязка</button>
+<p id="status" role="status"></p><small>Панель блокируется через 15 минут бездействия. Сохраняй изменения перед выходом.</small></section>
+<div id="app" hidden><nav id="nav"></nav><div id="body"></div></div></main>
+<div class="dock" id="dock" hidden><span class="grow" id="msg" role="status"></span><button class="ghost" id="undo">Отменить правки</button><button class="gold" id="save">Опубликовать</button></div>
+<script>(()=>{
+'use strict';
+const $=id=>document.getElementById(id),root=$('body'),owner='SmOenkaSite',repo='smoenkasite.github.io',path='/repos/'+owner+'/'+repo,storage='smolenka-v1',enc=new TextEncoder(),dec=new TextDecoder();
+let token='',head='',tree='',data,base='',dirty=false,changedAt=0,busy=false,tab=0,search='',filter='',uploads=new Map(),session=0,last=Date.now(),temporary=false;
+function to64(a){let s='';for(let i=0;i<a.length;i+=16000)s+=String.fromCharCode(...a.subarray(i,i+16000));return btoa(s)}
+const raw=s=>Uint8Array.from(atob(s),x=>x.charCodeAt(0));
+async function vault(pass,secret,stored){
+ const salt=stored?raw(stored.salt):crypto.getRandomValues(new Uint8Array(16)),iv=stored?raw(stored.iv):crypto.getRandomValues(new Uint8Array(12));
+ const k=await crypto.subtle.importKey('raw',enc.encode(pass),'PBKDF2',false,['deriveKey']);
+ const key=await crypto.subtle.deriveKey({name:'PBKDF2',iterations:800000,salt,hash:'SHA-256'},k,{name:'AES-GCM',length:256},false,['encrypt','decrypt']);
+ const opts={name:'AES-GCM',iv,additionalData:enc.encode(path)};
+ if(stored){try{return dec.decode(await crypto.subtle.decrypt(opts,key,raw(stored.box)))}catch{throw Error('Неверный пароль или повреждённая привязка.')}}
+ return JSON.stringify({salt:to64(salt),iv:to64(iv),box:to64(new Uint8Array(await crypto.subtle.encrypt(opts,key,enc.encode(secret))))})
+}
+async function api(url,body,method='POST',auth=token){
+ const r=await fetch('https://api.github.com'+url,{method:body?method:'GET',headers:{Authorization:'Bearer '+auth,Accept:'application/vnd.github+json',...(body?{'Content-Type':'application/json'}:{})},body:body?JSON.stringify(body):undefined,credentials:'omit',cache:'no-store',redirect:'error',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(60000)});
+ if(!r.ok)throw Error(({401:'Ключ отозван или истёк. Выполни новую привязку.',403:'Нет права на запись или исчерпан лимит GitHub. Проверь Contents → Read and write.',404:'Репозиторий или данные недоступны. Проверь выбор репозитория.',409:'Конфликт версий. Обнови данные перед публикацией.',422:'GitHub отклонил обновление. Проверь актуальность версии и права.'})[r.status]||'Ошибка GitHub '+r.status);
+ return r.json()
+}
+const report=e=>{$('notice').textContent=(e.message==='Failed to fetch'?'Нет связи с GitHub. Проверь доступ к api.github.com.':e.message)+'   ×'};
+$('notice').onclick=()=>$('notice').textContent='';
+let stored;try{stored=localStorage.getItem(storage)}catch{temporary=true}
+let transfer=true,downloadURL='',serial=0;
+const alphabet='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+function makeCode(){
+ const bytes=crypto.getRandomValues(new Uint8Array(20));
+ return Array.from(bytes,b=>alphabet[b&31]).join('').match(/.{4}/g).join('-')
+}
+function cleanCode(s){
+ const str=s.toUpperCase().replace(/[-\s]/g,'');
+ if(str.length!==20||[...str].some(ch=>!alphabet.includes(ch)))throw Error('Проверь код переноса. Нужно пять групп по четыре символа.');
+ return 'smolenka-device-v1:'+str
+}
+async function createPackage(key,code){
+ const payload=await vault(cleanCode(code),key);
+ return JSON.stringify({format:'smolenka-device-v1',payload:JSON.parse(payload)})
+}
+async function openPackage(file,code){
+ if(!file||file.size>4096)throw Error('Выбери SmOlenka-Access.json с первого устройства.');
+ const pass=cleanCode(code);
+ try{
+ const x=JSON.parse(await file.text());
+ if(x.format!=='smolenka-device-v1'||raw(x.payload.iv).length!==12||raw(x.payload.salt).length!==16)throw Error();
+ return await vault(pass,null,x.payload)
+ }catch{throw Error('Код не подошёл или файл повреждён. Проверь, что они из одной пары.')}
+}
+function dismiss(){
+ serial++;$('pairing').hidden=true;$('verify').value='';$('pairCode').textContent='';$('prepared').hidden=true;
+ if(downloadURL)URL.revokeObjectURL(downloadURL);
+ downloadURL='';$('download').removeAttribute('href')
+}
+$('pair').onclick=()=>{if(!token||busy)return;dismiss();$('pairing').hidden=false;window.scrollTo(0,0);$('verify').focus()};
+$('cancelPair').onclick=dismiss;
+$('createPair').onclick=async()=>{
+ if(!token||busy||$('pairing').hidden)return;
+ const seq=++serial;$('createPair').disabled=true;$('notice').textContent='';
+ try{
+ const pass=$('verify').value;$('verify').value='';
+ const box=localStorage.getItem(storage);
+ if(!box||!pass||await vault(pass,null,JSON.parse(box))!==token)throw Error('Подтверди пароль действующей привязки.');
+ const code=makeCode(),json=await createPackage(token,code);
+ if(seq!==serial||!token)return;
+ if(downloadURL)URL.revokeObjectURL(downloadURL);
+ downloadURL=URL.createObjectURL(new Blob([json],{type:'application/json'}));
+ $('download').href=downloadURL;$('pairCode').textContent=code;$('prepared').hidden=false;
+ setTimeout(()=>{if(seq===serial)dismiss()},300000)
+ }catch(e){if(seq===serial)report(e)}
+ finally{$('createPair').disabled=false}
+};
+
+function loginUI(){
+ $('setup').hidden=!!stored;$('reset').hidden=!stored;
+ $('enter').textContent=stored?'Войти':'Привязать и открыть';
+ $('help').textContent=stored?'Вход в управление сайтом и визиткой':'На компьютере открой панель → «Второе устройство». Подготовь файл доступа и код. Пароль приложения задаётся на телефоне.'
+}
+loginUI();
+$('reset').onclick=()=>{stored=null;loginUI()};
+$('pass').onkeydown=e=>{if(e.key==='Enter'&&stored)$('enter').click()};
+$('enter').onclick=async()=>{
+ if(busy)return;busy=true;$('enter').disabled=true;$('notice').textContent='';
+ try{
+ if(!isSecureContext||!crypto.subtle||window!==window.top||location.origin!=='https://smoenkasite.github.io'||!location.pathname.startsWith('/workshop/'))throw Error('Открой официальную страницу мастерской в Chrome.');
+ const pass=$('pass').value;
+ if($('user').value.trim().toLowerCase()!==owner.toLowerCase())throw Error('Доступ только для SmOenkaSite.');
+ if(!stored&&(pass.length<14||pass!==$('repeat').value))throw Error('Пароли должны совпадать и содержать минимум 14 символов.');
+ $('status').textContent='Проверяю доступ…';
+ const key=stored?await vault(pass,null,JSON.parse(stored)):await openPackage($('pairFile').files[0],$('code').value);
+ if(!/^github_pat_[A-Za-z0-9_]+$/.test(key)||key===pass)throw Error('Нужен отдельный fine-grained ключ GitHub и отличный от него пароль.');
+ const get=u=>api(u,null,'GET',key);
+ const me=await get('/user');
+ if(me.login.toLowerCase()!==owner.toLowerCase())throw Error('Этот ключ принадлежит другому аккаунту.');
+ const r=await get(path);
+ if(r.owner.id!==me.id||!r.permissions?.push||r.default_branch!=='main')throw Error('Нет доступа владельца к main.');
+ const ref=await get(path+'/git/ref/heads/main'),commit=await get(path+'/git/commits/'+ref.object.sha);
+ const file=await get(path+'/contents/content.json?ref='+ref.object.sha);
+ if(file.encoding!=='base64')throw Error('Не удалось прочитать каталог.');
+ const c=JSON.parse(dec.decode(raw(file.content.replace(/\s/g,''))));
+ if(c.version!==1||!Array.isArray(c.works))throw Error('Обнови версию редактора.');
+ if(!stored){
+ const probe=await api(path+'/git/blobs',{content:file.content.replace(/\s/g,''),encoding:'base64'},'POST',key);
+ if(probe.sha!==file.sha)throw Error('Не удалось проверить доступ к записи.');
+ const box=await vault(pass,key);try{localStorage.setItem(storage,box)}catch{temporary=true}
+ }
+ token=key;head=ref.object.sha;tree=commit.tree.sha;data=c;base=JSON.stringify(c);
+ $('pair').hidden=temporary;for(const id of ['pass','repeat','code','pairFile'])$(id).value='';
+ $('login').hidden=true;$('lock').hidden=$('dock').hidden=$('app').hidden=false;
+ last=Date.now();go(0);
+ if(temporary)report(Error('Хранилище браузера отключено. При следующем входе потребуется перенос.'))
+ }catch(e){report(e);$('status').textContent='';$('pass').value='';$('repeat').value=''}
+ finally{busy=false;$('enter').disabled=false}
+};
+function lock(){dismiss();session++;token='';data=null;base='';dirty=false;root.replaceChildren();clearFiles();location.reload()}
+$('lock').onclick=()=>{if(!busy&&(!dirty||confirm('Выйти без сохранения правок?')))lock()};
+for(let name of ['keydown','pointerdown','wheel','touchstart'])document.addEventListener(name,e=>{if(e.isTrusted)last=Date.now()},{passive:true});
+setInterval(()=>{if(token&&!busy&&Date.now()-last>=900000)lock()},5000);
+window.onbeforeunload=e=>{if(dirty||busy){e.preventDefault();e.returnValue=true}};
+function clearFiles(){uploads.forEach(u=>URL.revokeObjectURL(u.url));uploads.clear()}
+function el(tag,cls='',text=''){const e=document.createElement(tag);e.className=cls;e.textContent=text;return e}
+function box(p,cls='box',title){const d=el('div',cls);p.append(d);if(title)d.append(el('h2','',title));return d}
+function button(p,text,fn,cls=''){let b=el('button',cls,text);b.onclick=fn;p.append(b);return b}
+function state(msg){$('save').disabled=$('undo').disabled=!dirty||busy;$('msg').textContent=msg||(dirty?'Есть неопубликованные правки':'Сайт · '+head.slice(0,7))}
+function change(){dirty=true;changedAt++;state()}
+function field(p,obj,k,title,type='text',opts,callback){
+ const l=el('label',type==='checkbox'?'check':'',title),s=el(type==='select'?'select':type==='area'?'textarea':'input');
+ if(opts)for(let [v,t] of opts)s.add(new Option(t,v));
+ if(type==='area')s.rows=4;
+ if(type==='checkbox'){s.type=type;s.checked=!!obj[k];l.prepend(s)}
+ else{s.value=obj[k]??'';l.append(s)}
+ s.oninput=()=>{obj[k]=type==='checkbox'?s.checked:s.value;change();if(callback)callback()};
+ p.append(l);return s
+}
+const check=(p,o,k,t)=>field(p,o,k,t,'checkbox');
+function move(p,a,x,refresh,labels=['↑','↓']){
+ for(let i of [-1,1])button(p,labels[i===-1?0:1],()=>{let j=a.indexOf(x);a.splice(j,1);a.splice(j+i,0,x);change();refresh()}).disabled=!a[a.indexOf(x)+i]
+}
+function pic(p,f){let im=el('img');im.alt=f.alt||'';im.loading='lazy';im.src=uploads.get(f.src)?.url||'https://raw.githubusercontent.com/'+owner+'/'+repo+'/'+head+'/gallery/'+f.src;p.append(im)}
+const tabs=['Изделия','Главная карточка','Визитка и ссылки','Галерея и заказы','Предпросмотр'];
+function go(i=tab,stay=false){
+ tab=i;root.replaceChildren();$('nav').replaceChildren();$('notice').textContent='';
+ tabs.forEach((s,j)=>button($('nav'),s,()=>go(j),i===j?'on':''));
+ root.append(el('h1','',tabs[i]));[list,feature,links,settings,preview][i]();state();if(!stay)window.scrollTo(0,0)
+}
+const categories=()=>[...new Set(data.works.map(w=>w.category).filter(Boolean))];
+function list(){
+ const bar=box(root,'bar'),s=el('input','grow');s.placeholder='Название или категория';s.value=search;bar.append(s);
+ button(bar,'＋ Добавить изделие',()=>{
+ const w={id:crypto.randomUUID(),title:'',description:'',category:categories()[0]||'Декор',media:[],cover:''};data.works.unshift(w);search='';change();edit(w)
+ },'primary');
+ const rows=box(root,'');
+ function fill(){
+ rows.replaceChildren();
+ for(const w of data.works.filter(w=>(w.title+' '+w.category).toLowerCase().includes(search.toLowerCase()))){
+ const r=box(rows,'row');if(w.media.length)pic(r,w.media[0]);const name=box(r,'grow');name.append(el('b','',w.title||'Без названия'),el('div','sub',w.category+' · '+w.media.length+' фото'));
+ if(w.hidden||w.id===data.featured)name.append(el('span','pill',w.hidden?'Скрыто':'Главная'));
+ move(r,data.works,w,fill);
+ button(r,'В начало',()=>{data.works.splice(data.works.indexOf(w),1);data.works.unshift(w);change();fill()});
+ button(r,'Изменить',()=>edit(w),'primary')
+ }}
+ s.oninput=()=>{search=s.value;fill()};fill()
+}
+let library=null;
+function edit(w){
+ root.replaceChildren();window.scrollTo(0,0);button(root,'← Все изделия',()=>go(0));
+ const cols=box(root,'cols'),left=box(cols,'box','Карточка изделия'),right=box(cols,'box','Как в каталоге');
+ const sample=box(right,'preview');function refresh(){sample.replaceChildren();if(w.media[0])pic(sample,w.media[0]);sample.append(el('div','sub',w.category),el('h2','',w.title),el('p','',w.description))}
+ field(left,w,'title','Название','text',null,refresh);
+ const cat=field(left,w,'category','Категория · выбери или введи новую','text',null,refresh);cat.setAttribute('list','cats');const cats=el('datalist');cats.id='cats';categories().forEach(x=>cats.append(new Option(x,x)));left.append(cats);
+ field(left,w,'description','Описание','area',null,refresh);
+ field(left,w,'promo','Краткий текст для большой карточки (по желанию)','area');
+ check(left,w,'hidden','Скрыть с витрины');
+ button(left,data.featured===w.id?'Убрать с главной':'Сделать большой карточкой',()=>{data.featured=data.featured===w.id?'':w.id;if(data.featured){w.hidden=false;data.order='Заказать';data.badge='Новинка'}change();go(1)},'primary');
+ const bar=box(root,'bar');bar.append(el('h2','grow','Фотографии'));
+ const input=el('input');input.type='file';input.multiple=true;input.accept='image/png,image/jpeg,image/webp';input.hidden=true;bar.append(input);
+ button(bar,'＋ Загрузить фото',()=>input.click(),'primary');
+ const libraryBox=box(root,'box');libraryBox.hidden=true;
+ button(bar,'Фото из GitHub',async()=>{
+ if(!libraryBox.hidden){libraryBox.hidden=true;return}
+ libraryBox.hidden=false;libraryBox.textContent='Загружаю библиотеку…';
+ try{
+ if(!library){
+ const v=await api(path+'/git/trees/'+tree+'?recursive=1');
+ library=v.tree.filter(t=>t.type==='blob'&&/^gallery\/(photos|studio)\/[a-zA-Z0-9_-]+\.webp$/.test(t.path)).map(t=>t.path.slice(8))
+ }
+ libraryBox.replaceChildren();
+ const filter=el('input');filter.placeholder='Поиск по названию файла';libraryBox.append(filter);
+ const items=box(libraryBox,'photos');
+ function show(){
+ items.replaceChildren();
+ for(const src of library.filter(s=>s.includes(filter.value.trim().toLowerCase()))){
+ if(w.media.some(f=>f.src===src))continue;
+ const b=box(items,'card');pic(b,{src});const im=b.children[0];b.append(el('div','sub',src.split('/')[0]==='studio'?'Обработка':'Фото мастерской'));
+ button(b,'Добавить',async()=>{
+ try{await im.decode();if(w.media.some(f=>f.src===src))return;
+ let known=data.works.flatMap(x=>x.media).find(f=>f.src===src);
+ w.media.push(known?{...known}:{src,w:im.naturalWidth,h:im.naturalHeight,alt:w.title,visualization:src.startsWith('studio/')&&!src.includes('wedding-vd')});
+ draw();change();b.remove()}catch{report(Error('Не удалось загрузить фото.'))}
+ })
+ }}
+ filter.oninput=show;show()
+ }catch(e){libraryBox.hidden=true;report(e)}
+ });
+ const info=el('p','sub','Первое фото станет обложкой. Загрузка сохраняет пропорции, удаляет метаданные и создаёт WebP до 2000 пикселей.');root.append(info);
+ const photos=box(root,'photos');
+ function draw(){
+ photos.replaceChildren();w.cover=w.media[0]?.src||'';refresh();
+ w.media.forEach((f,i)=>{
+ const b=box(photos,'card');pic(b,f);
+ if(i===0)b.append(el('span','pill','Обложка'));else button(b,'На обложку',()=>{w.media.splice(i,1);w.media.unshift(f);change();draw()});
+ field(b,f,'alt','Подпись');check(b,f,'visualization','ИИ-визуализация');
+ const tools=box(b,'bar');move(tools,w.media,f,draw,['←','→']);button(tools,'Убрать',()=>{if(confirm('Убрать кадр из карточки? Сохранённый файл останется на GitHub.')){w.media.splice(i,1);change();draw()}},'warn')
+ })
+ }
+ draw();
+ input.onchange=async()=>{
+ if(busy)return;busy=true;$('app').inert=true;state('Готовлю снимки…');
+ try{for(const file of input.files){
+ if(file.size>25000000||!['image/png','image/jpeg','image/webp'].includes(file.type))throw Error('Разрешены JPG, PNG и WebP до 25 МБ.');
+ const im=await createImageBitmap(file),ratio=Math.min(1,2000/Math.max(im.width,im.height)),canvas=el('canvas');
+ canvas.width=Math.max(1,Math.round(im.width*ratio));canvas.height=Math.max(1,Math.round(im.height*ratio));canvas.getContext('2d').drawImage(im,0,0,canvas.width,canvas.height);im.close();
+ const blob=await new Promise(r=>canvas.toBlob(r,'image/webp',.92));if(blob?.type!=='image/webp')throw Error('Открой панель в браузере с поддержкой WebP.');
+ const src='photos/'+crypto.randomUUID()+'.webp';uploads.set(src,{blob,url:URL.createObjectURL(blob)});
+ w.media.push({src,w:canvas.width,h:canvas.height,alt:w.title});change()
+ }}catch(e){report(e)}finally{busy=false;$('app').inert=false;input.value='';draw();state()}
+ };
+ const end=box(root,'bar');button(end,'Готово · к списку',()=>go(0),'primary');
+ button(end,'Убрать карточку',()=>{if(confirm('Удалить карточку из каталога? Опубликованные фото сохранятся.')){data.works.splice(data.works.indexOf(w),1);if(data.featured===w.id)data.featured='';change();go(0)}},'warn')
+}
+function feature(){
+ const cols=box(root,'cols'),p=box(cols,'box','Первый экран'),v=box(cols,'box preview');
+ field(p,data,'featured','Изделие','select',[['','Без большой карточки'],...data.works.filter(w=>!w.hidden).map(w=>[w.id,w.title])],()=>{data.order='Заказать';data.badge='Новинка';go(1,true)});
+ const w=data.works.find(w=>w.id===data.featured);
+ if(!w){v.textContent='Галерея начнётся с обычных карточек.';return}
+ function draw(){v.replaceChildren();if(w.media[0])pic(v,w.media[0]);v.append(el('span','pill',data.badge),el('h2','',w.title),el('p','',w.promo||w.description),el('span','btn primary',data.order))}
+ field(p,data,'badge','Метка над названием','text',null,draw);field(p,w,'promo','Текст большой карточки','area',null,draw);field(p,data,'order','Текст кнопки','text',null,draw);button(p,'Изменить изделие',()=>edit(w));draw()
+}
+function links(){
+ const top=box(root);for(const [k,t] of [['brand','Название мастерской'],['subtitle','Подзаголовок'],['slogan','Слоган'],['shareText','Текст кнопки «Поделиться»']])field(top,data,k,t);check(top,data,'share','Показывать кнопку «Поделиться»');
+ top.append(el('p','sub','Отключение ссылки также убирает её из шапки и заказа. Пустая ссылка отображается как «Скоро».'));
+ button(top,'＋ Добавить ссылку',()=>{data.links.unshift({id:crypto.randomUUID(),title:'',url:'',hint:'',enabled:true});change();go(2,true)},'primary');
+ for(const l of data.links){
+ const b=box(root),r=box(b,'bar');r.append(el('b','grow',l.title||'Новая ссылка'));move(r,data.links,l,()=>go(2,true));
+ check(r,l,'enabled','Включена');check(r,l,'header','В шапке галереи');check(r,l,'primary','Выделить цветом');
+ const cols=box(b,'cols');field(cols,l,'title','Надпись');field(cols,l,'hint','Подпись');field(b,l,'url','Ссылка https://');
+ if(l.id.length>20)button(b,'Удалить ссылку',()=>{if(confirm('Убрать ссылку?')){data.links.splice(data.links.indexOf(l),1);if(data.channel===l.id)data.channel='';change();go(2,true)}},'warn')
+ }
+}
+function settings(){
+ const cols=box(root,'cols'),a=box(cols,'box','Оформление'),b=box(cols,'box','Связь с покупателем');
+ for(const [k,t] of [['heading','Заголовок'],['intro','Подзаголовок'],['footer','Слоган внизу'],['back','Ссылка на визитку']])field(a,data,k,t);
+ check(a,data,'filters','Показывать фильтры категорий');
+ field(b,data,'phone','Телефон');check(b,data,'showPhone','Показывать телефон');
+ field(b,data,'channel','Куда отправлять заказы','select',[['','Без кнопок заказа'],...data.links.map(l=>[l.id,l.title])]);
+ field(b,data,'ask','Кнопка в карточке');field(b,data,'orderText','Сообщение в Telegram · {товар} заменяется названием','area');
+ b.append(el('p','sub','Для заказа включи выбранную ссылку и укажи её адрес в разделе «Визитка и ссылки».'))
+}
+function preview(){
+ const cols=box(root,'cols'),p=box(cols,'box preview'),q=box(cols,'box preview');
+ p.append(el('h1','',data.brand),el('p','',data.subtitle),el('h2','',data.slogan));
+ for(const l of data.links.filter(l=>l.enabled))p.append(el('div',l.primary?'box on':'box',l.title+' '+(l.url?l.hint:'· Скоро')));
+ if(data.share)p.append(el('p','sub',data.shareText));
+ q.append(el('h1','',data.heading),el('p','',data.intro));
+ const grid=box(root,'photos');
+ for(let w of data.works.filter(w=>!w.hidden)){
+ let f=w.id===data.featured,b=f?q:box(grid,'card');if(w.media[0])pic(b,w.media[0]);b.append(el('div','sub',f?data.badge:w.category),el('h2','',w.title));if(f)b.append(el('p','',w.promo||w.description));button(b,'Изменить',()=>edit(w))
+ }
+}
+function validate(){
+ const need=(s,t)=>{if(!s?.trim())throw Error('Заполни поле «'+t+'».')};
+ need(data.brand,'Название мастерской');need(data.heading,'Заголовок галереи');
+ for(const l of data.links){
+ need(l.title,'Надпись ссылки');
+ if(l.url){let u;try{u=new URL(l.url)}catch{}if(!u||u.protocol!=='https:'||u.username||u.password||!l.url.startsWith('https://'))throw Error('Проверь https-ссылку «'+l.title+'».')}
+ }
+ if(data.featured&&!data.works.some(w=>w.id===data.featured&&!w.hidden))throw Error('Главная карточка скрыта. Выбери другое изделие или отключи большую карточку.');
+ for(const w of data.works){
+ need(w.title,'Название изделия');need(w.category,'Категория · '+w.title);
+ if(!w.media.length||w.cover!==w.media[0].src)throw Error('Добавь обложку для «'+w.title+'».');
+ for(const f of w.media)if(!/^(photos|studio)\/[a-zA-Z0-9_-]+\.webp$/.test(f.src))throw Error('Неверный путь к фото.');
+ }
+ if(enc.encode(JSON.stringify(data,null,2)).length>950000)throw Error('Каталог превысил размер для этой версии редактора.');
+}
+async function publish(){
+ validate();
+ const getHead=async()=>(await api(path+'/git/ref/heads/main')).object.sha;
+ const checkHead=async()=>{if(await getHead()!==head)throw Error('Данные на GitHub обновились. Чтобы не перезаписать чужие правки, публикация остановлена. Запиши изменения и войди заново.')};
+ await checkHead();
+ const entries=[],used=new Set(data.works.flatMap(w=>w.media.map(f=>f.src)));
+ const files=[...uploads].filter(([src])=>used.has(src));
+ for(const [src,file] of files){
+ state('Загрузка фото '+(entries.length+1)+' из '+files.length);
+ const {sha}=await api(path+'/git/blobs',{content:to64(new Uint8Array(await file.blob.arrayBuffer())),encoding:'base64'});
+ entries.push({path:'gallery/'+src,mode:'100644',type:'blob',sha})
+ }
+ state('Публикую каталог…');
+ entries.push({path:'content.json',mode:'100644',type:'blob',content:JSON.stringify(data,null,2)});
+ const next=await api(path+'/git/trees',{base_tree:tree,tree:entries});
+ if(next.sha!==tree){
+ const commit=await api(path+'/git/commits',{message:'СмОленька · обновление каталога и визитки',tree:next.sha,parents:[head]});
+ await checkHead();
+ await api(path+'/git/refs/heads/main',{sha:commit.sha,force:false},'PATCH');
+ head=commit.sha;tree=next.sha;library=null
+ }
+ base=JSON.stringify(data);dirty=false;clearFiles()
+}
+$('save').onclick=async()=>{
+ if(!dirty||busy)return;
+ try{validate()}catch(e){report(e);return}
+ if(!confirm('Опубликовать на сайте? Все сохранённые в GitHub данные и фото публичны, включая скрытые карточки.'))return;
+ busy=true;$('app').inert=true;$('notice').textContent='';state('Проверяю версию…');
+ let ok=false;
+ try{await publish();ok=true}catch(e){report(e)}
+ finally{busy=false;$('app').inert=false;last=Date.now();if(ok){go(0);state('Сохранено в GitHub. Дождись обновления Pages.')}else state('Проверь сообщение перед повтором.')}
+};
+$('undo').onclick=()=>{if(!busy&&confirm('Отменить все неопубликованные изменения?')){clearFiles();data=JSON.parse(base);dirty=false;search='';go(0)}};
+const release='1.0.0';
+let nextRelease='',checking=false,registration,installPrompt;
+const displayMode=window.matchMedia('(display-mode: standalone)');
+const hint=$('upgrade');
+function installUI(){
+ $('getting').hidden=displayMode.matches;
+ $('install').hidden=!installPrompt
+}
+installUI();
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e;installUI()});
+window.addEventListener('appinstalled',()=>{$('getting').hidden=true});
+$('install').onclick=async()=>{if(!installPrompt)return;const event=installPrompt;installPrompt=null;await event.prompt();await event.userChoice;installUI()};
+function applyRelease(){
+ if(!nextRelease||busy||dirty||!$('pairing').hidden||document.hidden)return;
+ if(!token&&['pass','repeat','code','pairFile'].some(id=>$(id).value))return;
+ if(token&&document.activeElement?.matches('input,textarea,select'))return;
+ if(sessionStorage.getItem('tried')===nextRelease){hint.textContent='Обновление готово. Закрой приложение и открой снова.';return}
+ sessionStorage.setItem('tried',nextRelease);location.reload()
+}
+function ask(){navigator.serviceWorker.controller?.postMessage('VERSION?')}
+async function checkPatch(){
+ if(!registration||checking||document.hidden)return;
+ checking=true;hint.textContent='Проверяю обновления…';
+ try{
+ await registration.update();ask();
+ if(!nextRelease)hint.textContent=registration.installing?'Загружаю версию…':'Автообновления включены'
+ }catch{hint.textContent='Не удалось проверить версию. Повторю позже.'}
+ finally{checking=false}
+}
+$('checkPatch').onclick=checkPatch;
+if('serviceWorker' in navigator){
+ navigator.serviceWorker.addEventListener('message',e=>{
+ if(e.source!==navigator.serviceWorker.controller||typeof e.data?.release!=='string')return;
+ if(e.data.release===release){sessionStorage.removeItem('tried');hint.textContent='Автообновления включены';return}
+ nextRelease=e.data.release;
+ hint.textContent='Патч загружен. Сначала заверши редактирование.';
+ if(dirty)state('Обновление готово. Сохрани изменения.');
+ applyRelease()
+ });
+ navigator.serviceWorker.addEventListener('controllerchange',ask);
+ navigator.serviceWorker.register('./sw.js',{scope:'./',updateViaCache:'none'}).then(reg=>{
+ registration=reg;ask();checkPatch();
+ reg.addEventListener('updatefound',()=>{const worker=reg.installing;worker?.addEventListener('statechange',()=>{if(worker.state==='redundant')hint.textContent='Версия пока недоступна. Повторю позднее.'})});
+ setInterval(checkPatch,30*60*1000);setInterval(applyRelease,3000)
+ }).catch(()=>{hint.textContent='Не удалось включить обновления. Открой в Chrome по HTTPS.'})
+}else hint.textContent='Для обновлений открой в Chrome.';
+window.addEventListener('online',checkPatch);
+document.addEventListener('visibilitychange',()=>{
+ if(document.hidden)return;
+ if(token&&!busy&&Date.now()-last>=900000){lock();return}
+ applyRelease();checkPatch()
+});
+
+})();
+</script></html>
