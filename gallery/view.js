@@ -20,7 +20,7 @@ function render(cat){
   const card=node('button','tile'),frame=node('span','frame'),im=node('img'),label=node('span','eyebrow',item.category);
   card.type='button';card.dataset.id=item.id;card.setAttribute('aria-haspopup','dialog');
   im.alt='';im.src=item.cover;im.decoding='async';if(grid.childElementCount>2)im.loading='lazy';
-  frame.append(im,node('span','tag',item.media.length+' фото'));
+  frame.append(im,node('span','tag',item.media.length+' кадр'+(item.media.length<5?'а':'ов')));
   card.append(frame,label,node('span','caption',item.title));
   card.onclick=()=>open(item,card);
   grid.append(card);
@@ -34,6 +34,7 @@ function open(item,card){
  const contact=byId('contact-work');
  contact.href=item===bag?featuredOrder.href:window.SMOLENKA?.telegram||'https://t.me/EpoxyArt2311';
  contact.textContent=item===bag?'Заказать сумку':'Спросить об изделии';
+ byId('styled').textContent=item.id==='wedding-vd'?'В квадрате':'Стилизация';byId("actual").onclick=()=>show(item.styled);byId("styled").onclick=()=>show(0);
  thumbs.replaceChildren();
  item.media.forEach((f,i)=>{
   const b=node('button','thumb'),im=node('img');b.type='button';im.alt='';im.src=f.src;im.loading='lazy';
@@ -45,11 +46,15 @@ function open(item,card){
 function show(next){
  if(!work)return;
  index=(next+work.media.length)%work.media.length;
+ const styled=index<work.styled;
+ byId('styled').setAttribute('aria-pressed',String(styled));
+ byId('actual').setAttribute('aria-pressed',String(!styled));
+ for(const [i,t] of [...thumbs.children].entries())t.hidden=(i<work.styled)!==styled;
  const f=work.media[index],im=node('img');
  im.src=f.src;im.alt=f.alt;im.width=f.w;im.height=f.h;im.decoding='async';
  im.onerror=()=>{if(stage.contains(im))stage.replaceChildren(node('p','error-note','Не удалось открыть фото.'))};
  stage.replaceChildren(im);
- byId('photo-label').textContent=f.alt;
+ byId('photo-label').textContent=styled?(work.id==='wedding-vd'?'Фото мастерской · квадратный кадр':'ИИ-визуализация · детали могут отличаться'):f.alt;
  byId('position').textContent=(index+1)+' / '+work.media.length;
  byId('prev').disabled=byId('next').disabled=work.media.length<2;
  for(const [i,b] of [...thumbs.children].entries())b.setAttribute('aria-current',i===index?'true':'false');

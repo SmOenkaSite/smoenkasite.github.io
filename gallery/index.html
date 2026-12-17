@@ -51,8 +51,8 @@ input, textarea, [contenteditable]:not([contenteditable="false"]),
 <title>Галерея работ Ольги · СмОленька</title>
 <meta name="description" content="Авторские изделия Ольги из эпоксидной смолы. Фотографии изделий мастерской «СмОленька».">
 <meta name="theme-color" content="#fff3de"><meta name="color-scheme" content="only light">
-<link rel="icon" href="logo.svg"><link rel="stylesheet" href="style.css?v=bag1">
-<script defer src="../links.js?v=guard2"></script><script defer src="works.js?v=portfolio3"></script><script defer src="view.js?v=bag1"></script>
+<link rel="icon" href="logo.svg"><link rel="stylesheet" href="style.css?v=studio1">
+<script defer src="../links.js?v=guard2"></script><script defer src="works.js?v=studio1"></script><script defer src="view.js?v=studio1"></script>
 </head>
 <body>
 <header>
@@ -70,8 +70,8 @@ input, textarea, [contenteditable]:not([contenteditable="false"]),
 <main>
 <section id="featured-bag" class="featured" aria-labelledby="featured-title">
  <button class="featured-photo" id="featured-open" type="button" aria-label="Посмотреть фотографии сумки из бусин" aria-haspopup="dialog">
-  <img src="photos/beaded-bag-01.webp" alt="Плетёная сумка из бусин" fetchpriority="high" decoding="async">
-  <span class="featured-view">Смотреть фото</span>
+  <img src="studio/beaded-bag-hero.webp" alt="Плетёная сумка из бусин" fetchpriority="high" decoding="async">
+  <span class="featured-view">ИИ-визуализация · Смотреть серию</span>
  </button>
  <div class="featured-copy">
   <span class="featured-badge">ХИТ ПРОДАЖ!!!</span>
@@ -82,6 +82,7 @@ input, textarea, [contenteditable]:not([contenteditable="false"]),
  </div>
 </section>
 <div id="filters" aria-label="Категории" role="group"></div>
+<p class="studio-info">В галерее есть ИИ-визуализации. Чтобы увидеть точный рисунок смолы и детали изделия, откройте «Фото мастерской».</p>
 <div id="grid"></div><noscript>Чтобы открыть фотографии и ракурсы изделий, включите JavaScript.</noscript>
 <section id="empty" hidden><p>Фотографии пока не загружены.</p></section>
 </main>
@@ -93,7 +94,7 @@ input, textarea, [contenteditable]:not([contenteditable="false"]),
   <div class="arrows"><button id="prev" type="button" aria-label="Предыдущее фото">‹</button><button id="next" type="button" aria-label="Следующее фото">›</button></div>
   <div class="image-note"><span id="photo-label"></span><span id="position" aria-live="polite"></span></div>
  </div>
- <aside class="work-aside"><div id="thumbs" aria-label="Ракурсы и варианты"></div>
+ <aside class="work-aside"><div class="switch"><button id="styled" type="button">Стилизация</button><button id="actual" type="button">Фото мастерской</button></div><div id="thumbs" aria-label="Ракурсы и варианты"></div>
  <p id="work-desc"></p>
  <a id="contact-work" class="work-contact" href="https://t.me/EpoxyArt2311" target="_blank" rel="noopener noreferrer">Спросить об изделии</a></aside>
 </div>
