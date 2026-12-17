@@ -1,26 +1,54 @@
 'use strict';
+window.catalogReady.then(c=>{
 const byId=id=>document.getElementById(id);
 const grid=byId('grid'),filters=byId('filters'),viewer=document.querySelector('dialog'),stage=byId('stage'),thumbs=byId('thumbs');
-for(const a of document.querySelectorAll('[data-social]')){
- const url=window.SMOLENKA?.[a.dataset.social];
- if(url?.startsWith('https://'))a.href=url;
-}
-const works=window.works||[];
+const works=c.works.filter(w=>!w.hidden&&w.media.length);
 const categoryList=['Все работы',...new Set(works.map(w=>w.category))];
 let work=null,index=0,opener=null;
-const bag=works.find(item=>item.id==='beaded-bag');
+const hero=works.find(w=>w.id===c.featured);
 const featured=byId('featured-bag'),featuredOpen=byId('featured-open'),featuredOrder=byId('featured-order');
-if(bag)featuredOpen.onclick=()=>open(bag,featuredOpen);
+const q=s=>document.querySelector(s);
+document.title=c.heading+' · '+c.brand;
+if(c.brand!=='СмОленька')q('a.brand').textContent=c.brand;
+const words=c.heading.trim().split(' '),end=words.pop();
+q('h1').replaceChildren(words.join(' ')+' ',node('em','',end));q('.intro p').textContent=c.intro;
+q('footer em').textContent=c.footer;q('footer a').textContent=c.back;filters.hidden=!c.filters;
+const nav=q('nav'),phone=q('.phone'),socials=[...nav.querySelectorAll('[data-social]')];
+nav.replaceChildren();
+if(c.showPhone&&c.phone){phone.lastChild.textContent=c.phone;phone.href='tel:'+c.phone.replace(/[^+0-9]/g,'');nav.append(phone)}
+for(const l of c.links.filter(l=>l.enabled&&l.url&&l.header)){
+ let a=socials.find(s=>s.dataset.social===l.id)||node('a','',l.id==='max'?'MAX':l.title.slice(0,2));
+ a.href=l.url;a.title=l.title;a.setAttribute('aria-label',l.title);nav.append(a)
+}
+function order(a,w){
+ const link=c.links.find(l=>l.id===c.channel&&l.enabled&&l.url);
+ a.hidden=!link;if(!link){a.removeAttribute('href');return}
+ let url=new URL(link.url);
+ if(link.id==='telegram'&&url.hostname==='t.me'&&c.orderText)url.searchParams.set('text',c.orderText.replaceAll('{товар}',()=>w.title));
+ a.href=url.href;a.textContent=w===hero?c.order:c.ask;
+}
+if(hero){
+ featuredOpen.onclick=()=>open(hero,featuredOpen);
+ featuredOpen.setAttribute('aria-label','Посмотреть фотографии · '+hero.title);
+ const pic=featuredOpen.querySelector('img');pic.src=hero.cover;pic.alt=hero.title;
+ q('.featured-view').textContent=hero.media[0].visualization?'ИИ-визуализация · Смотреть серию':'Смотреть серию';
+ byId('featured-title').textContent=hero.title;
+ q('.featured-badge').textContent=c.badge;q('.featured-badge').hidden=!c.badge;
+ q('.featured-copy p').textContent=hero.promo||hero.description;
+ order(featuredOrder,hero);
+ const l=c.links.find(l=>l.id===c.channel);
+ q('.featured-channel').textContent=featuredOrder.hidden?'':l.title
+}
 function node(tag,cls='',txt=''){const e=document.createElement(tag);e.className=cls;e.textContent=txt;return e;}
 function render(cat){
  grid.replaceChildren();
- featured.hidden=!bag||cat!==categoryList[0];
+ featured.hidden=!hero||cat!==categoryList[0];
  for(const button of filters.children)button.setAttribute('aria-pressed',String(button.dataset.category===cat));
- for(const item of works.filter(w=>cat===categoryList[0]?w!==bag:w.category===cat)){
+ for(const item of works.filter(w=>cat===categoryList[0]?w!==hero:w.category===cat)){
   const card=node('button','tile'),frame=node('span','frame'),im=node('img'),label=node('span','eyebrow',item.category);
   card.type='button';card.dataset.id=item.id;card.setAttribute('aria-haspopup','dialog');
   im.alt='';im.src=item.cover;im.decoding='async';if(grid.childElementCount>2)im.loading='lazy';
-  frame.append(im,node('span','tag',item.media.length+' кадр'+(item.media.length<5?'а':'ов')));
+  frame.append(im,node('span','tag',item.media.length+' кадр'+(new Intl.PluralRules('ru').select(item.media.length)==='one'?'':new Intl.PluralRules('ru').select(item.media.length)==='few'?'а':'ов')));
   card.append(frame,label,node('span','caption',item.title));
   card.onclick=()=>open(item,card);
   grid.append(card);
@@ -32,8 +60,7 @@ function open(item,card){
  byId('work-desc').textContent=item.description;
  byId('work-category').textContent=item.category;
  const contact=byId('contact-work');
- contact.href=item===bag?featuredOrder.href:window.SMOLENKA?.telegram||'https://t.me/EpoxyArt2311';
- contact.textContent=item===bag?'Заказать сумку':'Спросить об изделии';
+ order(contact,item);
  thumbs.replaceChildren();
  item.media.forEach((f,i)=>{
   const b=node('button','thumb'),im=node('img');b.type='button';im.alt='';im.src=f.src;im.loading='lazy';
@@ -79,3 +106,4 @@ for(const category of categoryList){
 }
 byId('empty').hidden=works.length>0;
 render(categoryList[0]);
+}).catch(()=>{document.getElementById('grid').textContent='Не удалось загрузить галерею. Обновите страницу.'})

@@ -38,3 +38,28 @@ window.SMOLENKA = {
     if (selection && !selection.isCollapsed && !editable(selection.anchorNode)) selection.removeAllRanges();
   });
 })();
+
+window.catalogReady=fetch('/content.json',{cache:'no-cache'}).then(r=>{
+ if(!r.ok)throw Error('catalog');return r.json()
+}).then(c=>{
+ const url=s=>{try{const u=new URL(s);return u.protocol==='https:'&&!u.username&&!u.password?u.href:''}catch{return ''}};
+ for(const l of c.links)l.url=url(l.url);
+ const nav=document.querySelector('.links');
+ if(!nav)return c;
+ const originals=[...nav.querySelectorAll('[data-contact]')];
+ const buttons=c.links.filter(l=>l.enabled).map(l=>{
+ const source=originals.find(a=>a.dataset.contact===l.id),a=(source||originals[1]).cloneNode(true);
+ if(!source)a.querySelector('.iconbox').textContent='↗';
+ a.dataset.contact=l.id;a.classList.toggle('primary',!!l.primary);
+ a.querySelector('strong').textContent=l.title;a.querySelector('.hint').textContent=l.hint||'';
+ if(l.url){a.href=l.url;a.removeAttribute('aria-disabled')}else{a.removeAttribute('href');a.setAttribute('aria-disabled','true')}
+ return a});
+ nav.replaceChildren(...buttons);
+ document.title=c.brand+' — '+c.slogan;
+ if(c.brand!=='СмОленька')document.querySelector('h1').textContent=c.brand;
+ document.querySelector('.subtitle').textContent=c.subtitle;
+ document.querySelector('.slogan').textContent=c.slogan;
+ const share=document.querySelector('#share');share.style.display=c.share?'':'none';
+ share.lastChild.textContent=c.shareText;
+ window.dispatchEvent(new Event('resize'));return c
+});

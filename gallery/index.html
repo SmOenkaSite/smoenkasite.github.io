@@ -51,8 +51,8 @@ input, textarea, [contenteditable]:not([contenteditable="false"]),
 <title>Галерея работ Ольги · СмОленька</title>
 <meta name="description" content="Авторские изделия Ольги из эпоксидной смолы. Фотографии изделий мастерской «СмОленька».">
 <meta name="theme-color" content="#fff3de"><meta name="color-scheme" content="only light">
-<link rel="icon" href="logo.svg"><link rel="stylesheet" href="style.css?v=series2">
-<script defer src="../links.js?v=guard2"></script><script defer src="works.js?v=series2"></script><script defer src="view.js?v=series2"></script>
+<link rel="icon" href="logo.svg"><link rel="stylesheet" href="style.css?v=cms1">
+<script defer src="../links.js?v=cms1"></script><script defer src="view.js?v=cms1"></script>
 </head>
 <body>
 <header>
@@ -68,9 +68,9 @@ input, textarea, [contenteditable]:not([contenteditable="false"]),
 <p>Авторские изделия</p></div>
 </header>
 <main>
-<section id="featured-bag" class="featured" aria-labelledby="featured-title">
+<section hidden id="featured-bag" class="featured" aria-labelledby="featured-title">
  <button class="featured-photo" id="featured-open" type="button" aria-label="Посмотреть фотографии сумки из бусин" aria-haspopup="dialog">
-  <img src="studio/beaded-bag-hero.webp" alt="Плетёная сумка из бусин" fetchpriority="high" decoding="async">
+  <img  alt="Плетёная сумка из бусин" fetchpriority="high" decoding="async">
   <span class="featured-view">ИИ-визуализация · Смотреть серию</span>
  </button>
  <div class="featured-copy">
@@ -82,7 +82,7 @@ input, textarea, [contenteditable]:not([contenteditable="false"]),
  </div>
 </section>
 <div id="filters" aria-label="Категории" role="group"></div>
-<div id="grid"></div><noscript>Чтобы открыть фотографии и ракурсы изделий, включите JavaScript.</noscript>
+<div id="grid" aria-live="polite">Загружаем галерею…</div><noscript>Чтобы открыть фотографии и ракурсы изделий, включите JavaScript.</noscript>
 <section id="empty" hidden><p>Фотографии пока не загружены.</p></section>
 </main>
 <footer><div class="deco">✦</div><em>Красота в деталях</em><a href="../">← К визитке мастерской</a></footer>
