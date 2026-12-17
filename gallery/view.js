@@ -9,7 +9,7 @@ const hero=works.find(w=>w.id===c.featured);
 const featured=byId('featured-bag'),featuredOpen=byId('featured-open'),featuredOrder=byId('featured-order');
 const q=s=>document.querySelector(s);
 document.title=c.heading+' · '+c.brand;
-if(c.brand!=='СмОленька')q('a.brand').textContent=c.brand;
+window.renderSmolenkaBrand(q('a.brand'),c.brand,true);
 const words=c.heading.trim().split(' '),end=words.pop();
 q('h1').replaceChildren(words.join(' ')+' ',node('em','',end));q('.intro p').textContent=c.intro;
 q('footer em').textContent=c.footer;q('footer a').textContent=c.back;filters.hidden=!c.filters;
