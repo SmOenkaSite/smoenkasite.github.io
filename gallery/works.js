@@ -3,25 +3,28 @@ window.works = [
     "id": "red-brooches",
     "title": "Красные матрёшки",
     "category": "Броши",
-    "description": "Шесть ракурсов: разные росписи, подвески и упаковка.",
+    "description": "Матрёшки в красных кокошниках с разными подвесками и росписью.",
     "media": [
       {
         "src": "studio/red-brooches-hero.webp",
         "alt": "Красные матрёшки · ИИ-визуализация 1",
         "w": 1254,
-        "h": 1254
+        "h": 1254,
+        "visualization": true
       },
       {
         "src": "studio/red-brooches-1.webp",
         "alt": "Красные матрёшки · ИИ-визуализация 2",
         "w": 611,
-        "h": 611
+        "h": 611,
+        "visualization": true
       },
       {
         "src": "studio/red-brooches-2.webp",
         "alt": "Красные матрёшки · ИИ-визуализация 3",
         "w": 611,
-        "h": 611
+        "h": 611,
+        "visualization": true
       },
       {
         "src": "photos/red-brooches-01.webp",
@@ -36,32 +39,13 @@ window.works = [
         "h": 1280
       },
       {
-        "src": "photos/red-brooches-03.webp",
-        "alt": "Матрёшка крупным планом",
-        "w": 1024,
-        "h": 1280
-      },
-      {
         "src": "photos/red-brooches-04.webp",
         "alt": "Матрёшка в очках",
         "w": 1024,
         "h": 1280
-      },
-      {
-        "src": "photos/red-brooches-05.webp",
-        "alt": "Красные и светлые варианты рядом",
-        "w": 1024,
-        "h": 1280
-      },
-      {
-        "src": "photos/red-brooches-06.webp",
-        "alt": "Несколько вариантов на одном фото",
-        "w": 787,
-        "h": 1400
       }
     ],
-    "cover": "studio/red-brooches-hero.webp",
-    "styled": 3
+    "cover": "studio/red-brooches-hero.webp"
   },
   {
     "id": "light-brooches",
@@ -73,19 +57,15 @@ window.works = [
         "src": "studio/light-brooches-1.webp",
         "alt": "Серебристые матрёшки · ИИ-визуализация 1",
         "w": 611,
-        "h": 611
+        "h": 611,
+        "visualization": true
       },
       {
         "src": "studio/light-brooches-2.webp",
         "alt": "Серебристые матрёшки · ИИ-визуализация 2",
         "w": 611,
-        "h": 611
-      },
-      {
-        "src": "photos/light-brooches-01.webp",
-        "alt": "Три серебристые матрёшки",
-        "w": 960,
-        "h": 1280
+        "h": 611,
+        "visualization": true
       },
       {
         "src": "photos/light-brooches-02.webp",
@@ -100,20 +80,13 @@ window.works = [
         "h": 1280
       },
       {
-        "src": "photos/light-brooches-04.webp",
-        "alt": "Групповой ракурс",
-        "w": 960,
-        "h": 1280
-      },
-      {
         "src": "photos/light-brooches-05.webp",
         "alt": "Брошь в коробочке",
         "w": 787,
         "h": 1400
       }
     ],
-    "cover": "studio/light-brooches-1.webp",
-    "styled": 2
+    "cover": "studio/light-brooches-1.webp"
   },
   {
     "id": "botanical-decor",
@@ -125,23 +98,19 @@ window.works = [
         "src": "studio/botanical-decor-1.webp",
         "alt": "Ботанический декор · ИИ-визуализация 1",
         "w": 611,
-        "h": 611
+        "h": 611,
+        "visualization": true
       },
       {
         "src": "studio/botanical-decor-2.webp",
         "alt": "Ботанический декор · ИИ-визуализация 2",
         "w": 611,
-        "h": 611
+        "h": 611,
+        "visualization": true
       },
       {
         "src": "photos/botanical-decor-01.webp",
         "alt": "Цветы и растительные детали",
-        "w": 787,
-        "h": 1400
-      },
-      {
-        "src": "photos/botanical-decor-02.webp",
-        "alt": "Лицевая сторона под другим углом",
         "w": 787,
         "h": 1400
       },
@@ -152,8 +121,7 @@ window.works = [
         "h": 1400
       }
     ],
-    "cover": "studio/botanical-decor-1.webp",
-    "styled": 2
+    "cover": "studio/botanical-decor-1.webp"
   },
   {
     "id": "wedding-vd",
@@ -164,27 +132,15 @@ window.works = [
     "media": [
       {
         "src": "studio/wedding-vd-1.webp",
-        "alt": "Свадебное панно «Владислав и Дарья» · Кадрирование 1",
+        "alt": "Свадебное панно на подставке",
         "w": 611,
         "h": 611
       },
       {
         "src": "studio/wedding-vd-2.webp",
-        "alt": "Свадебное панно «Владислав и Дарья» · Кадрирование 2",
+        "alt": "Прозрачный край панно и золотистые детали",
         "w": 611,
         "h": 611
-      },
-      {
-        "src": "photos/vk-wedding-vd-01.webp",
-        "alt": "Свадебное панно на подставке",
-        "w": 640,
-        "h": 853
-      },
-      {
-        "src": "photos/vk-wedding-vd-02.webp",
-        "alt": "Прозрачный край панно и золотистые детали",
-        "w": 640,
-        "h": 853
       },
       {
         "src": "photos/vk-wedding-vd-03.webp",
@@ -192,8 +148,7 @@ window.works = [
         "w": 640,
         "h": 853
       }
-    ],
-    "styled": 2
+    ]
   },
   {
     "id": "mineral-clock",
@@ -206,19 +161,15 @@ window.works = [
         "src": "studio/mineral-clock-1.webp",
         "alt": "Часы с синим фигурным циферблатом · ИИ-визуализация 1",
         "w": 611,
-        "h": 611
+        "h": 611,
+        "visualization": true
       },
       {
         "src": "studio/mineral-clock-2.webp",
         "alt": "Часы с синим фигурным циферблатом · ИИ-визуализация 2",
         "w": 611,
-        "h": 611
-      },
-      {
-        "src": "photos/vk-mineral-clock-01.webp",
-        "alt": "Часы с синим циферблатом на подставке",
-        "w": 640,
-        "h": 853
+        "h": 611,
+        "visualization": true
       },
       {
         "src": "photos/vk-mineral-clock-02.webp",
@@ -232,8 +183,7 @@ window.works = [
         "w": 640,
         "h": 853
       }
-    ],
-    "styled": 2
+    ]
   },
   {
     "id": "emerald-clock",
@@ -246,13 +196,15 @@ window.works = [
         "src": "studio/emerald-clock-1.webp",
         "alt": "Часы «Изумруд и перламутр» · ИИ-визуализация 1",
         "w": 611,
-        "h": 611
+        "h": 611,
+        "visualization": true
       },
       {
         "src": "studio/emerald-clock-2.webp",
         "alt": "Часы «Изумруд и перламутр» · ИИ-визуализация 2",
         "w": 611,
-        "h": 611
+        "h": 611,
+        "visualization": true
       },
       {
         "src": "photos/vk-emerald-clock-01.webp",
@@ -260,8 +212,7 @@ window.works = [
         "w": 960,
         "h": 960
       }
-    ],
-    "styled": 2
+    ]
   },
   {
     "id": "cream-clock",
@@ -274,13 +225,15 @@ window.works = [
         "src": "studio/cream-clock-1.webp",
         "alt": "Светлые часы с бронзовыми акцентами · ИИ-визуализация 1",
         "w": 611,
-        "h": 611
+        "h": 611,
+        "visualization": true
       },
       {
         "src": "studio/cream-clock-2.webp",
         "alt": "Светлые часы с бронзовыми акцентами · ИИ-визуализация 2",
         "w": 611,
-        "h": 611
+        "h": 611,
+        "visualization": true
       },
       {
         "src": "photos/vk-cream-clock-01.webp",
@@ -288,8 +241,7 @@ window.works = [
         "w": 618,
         "h": 1040
       }
-    ],
-    "styled": 2
+    ]
   },
   {
     "id": "gold-clock",
@@ -301,31 +253,21 @@ window.works = [
         "src": "studio/gold-clock-1.webp",
         "alt": "Часы с золотыми деталями · ИИ-визуализация 1",
         "w": 611,
-        "h": 611
+        "h": 611,
+        "visualization": true
       },
       {
         "src": "studio/gold-clock-2.webp",
         "alt": "Часы с золотыми деталями · ИИ-визуализация 2",
         "w": 611,
-        "h": 611
+        "h": 611,
+        "visualization": true
       },
       {
         "src": "photos/vk-gold-clock-01.webp",
         "alt": "Тёмные часы с золотистыми деталями, общий вид",
         "w": 591,
         "h": 1280
-      },
-      {
-        "src": "photos/gold-clock-01.webp",
-        "alt": "Часы в тёплом свете",
-        "w": 787,
-        "h": 1400
-      },
-      {
-        "src": "photos/gold-clock-02.webp",
-        "alt": "Фрагмент циферблата",
-        "w": 787,
-        "h": 1400
       },
       {
         "src": "photos/gold-clock-03.webp",
@@ -338,16 +280,9 @@ window.works = [
         "alt": "Рисунок поверхности крупным планом",
         "w": 787,
         "h": 1400
-      },
-      {
-        "src": "photos/gold-clock-05.webp",
-        "alt": "Стрелки и детали",
-        "w": 787,
-        "h": 1400
       }
     ],
-    "cover": "studio/gold-clock-1.webp",
-    "styled": 2
+    "cover": "studio/gold-clock-1.webp"
   },
   {
     "id": "black-tray",
@@ -359,19 +294,22 @@ window.works = [
         "src": "studio/black-tray-hero.webp",
         "alt": "Тёмное блюдо с золотыми вкраплениями · ИИ-визуализация 1",
         "w": 1254,
-        "h": 1254
+        "h": 1254,
+        "visualization": true
       },
       {
         "src": "studio/black-tray-1.webp",
         "alt": "Тёмное блюдо с золотыми вкраплениями · ИИ-визуализация 2",
         "w": 611,
-        "h": 611
+        "h": 611,
+        "visualization": true
       },
       {
         "src": "studio/black-tray-2.webp",
         "alt": "Тёмное блюдо с золотыми вкраплениями · ИИ-визуализация 3",
         "w": 611,
-        "h": 611
+        "h": 611,
+        "visualization": true
       },
       {
         "src": "photos/black-tray-01.webp",
@@ -386,20 +324,13 @@ window.works = [
         "h": 1202
       },
       {
-        "src": "photos/black-tray-03.webp",
-        "alt": "Блюдо в сервировке",
-        "w": 900,
-        "h": 1202
-      },
-      {
         "src": "photos/black-tray-04.webp",
         "alt": "Другой ракурс в сервировке",
         "w": 787,
         "h": 1400
       }
     ],
-    "cover": "studio/black-tray-hero.webp",
-    "styled": 3
+    "cover": "studio/black-tray-hero.webp"
   },
   {
     "id": "leaf-tray",
@@ -411,13 +342,15 @@ window.works = [
         "src": "studio/leaf-tray-1.webp",
         "alt": "Блюдо-лист · ИИ-визуализация 1",
         "w": 611,
-        "h": 611
+        "h": 611,
+        "visualization": true
       },
       {
         "src": "studio/leaf-tray-2.webp",
         "alt": "Блюдо-лист · ИИ-визуализация 2",
         "w": 611,
-        "h": 611
+        "h": 611,
+        "visualization": true
       },
       {
         "src": "photos/vk-leaf-tray-01.webp",
@@ -432,20 +365,13 @@ window.works = [
         "h": 1328
       },
       {
-        "src": "photos/leaf-tray-02.webp",
-        "alt": "Рельеф и край блюда",
-        "w": 787,
-        "h": 1400
-      },
-      {
         "src": "photos/leaf-tray-03.webp",
         "alt": "Фрагмент сервировки",
         "w": 787,
         "h": 1400
       }
     ],
-    "cover": "studio/leaf-tray-1.webp",
-    "styled": 2
+    "cover": "studio/leaf-tray-1.webp"
   },
   {
     "id": "oval-tray",
@@ -457,19 +383,15 @@ window.works = [
         "src": "studio/oval-tray-1.webp",
         "alt": "Овальные интерьерные подставки · ИИ-визуализация 1",
         "w": 611,
-        "h": 611
+        "h": 611,
+        "visualization": true
       },
       {
         "src": "studio/oval-tray-2.webp",
         "alt": "Овальные интерьерные подставки · ИИ-визуализация 2",
         "w": 611,
-        "h": 611
-      },
-      {
-        "src": "photos/oval-tray-01.webp",
-        "alt": "Светлая подставка с украшениями",
-        "w": 981,
-        "h": 1150
+        "h": 611,
+        "visualization": true
       },
       {
         "src": "photos/oval-tray-02.webp",
@@ -490,8 +412,7 @@ window.works = [
         "h": 1123
       }
     ],
-    "cover": "studio/oval-tray-1.webp",
-    "styled": 2
+    "cover": "studio/oval-tray-1.webp"
   },
   {
     "id": "light-botanicals",
@@ -503,13 +424,15 @@ window.works = [
         "src": "studio/light-botanicals-1.webp",
         "alt": "Светлое блюдо с цветочными деталями · ИИ-визуализация 1",
         "w": 611,
-        "h": 611
+        "h": 611,
+        "visualization": true
       },
       {
         "src": "studio/light-botanicals-2.webp",
         "alt": "Светлое блюдо с цветочными деталями · ИИ-визуализация 2",
         "w": 611,
-        "h": 611
+        "h": 611,
+        "visualization": true
       },
       {
         "src": "photos/light-botanicals-01.webp",
@@ -524,8 +447,7 @@ window.works = [
         "h": 1400
       }
     ],
-    "cover": "studio/light-botanicals-1.webp",
-    "styled": 2
+    "cover": "studio/light-botanicals-1.webp"
   },
   {
     "id": "pink-tray",
@@ -537,13 +459,15 @@ window.works = [
         "src": "studio/pink-tray-1.webp",
         "alt": "Розовое блюдо с цветочными деталями · ИИ-визуализация 1",
         "w": 611,
-        "h": 611
+        "h": 611,
+        "visualization": true
       },
       {
         "src": "studio/pink-tray-2.webp",
         "alt": "Розовое блюдо с цветочными деталями · ИИ-визуализация 2",
         "w": 611,
-        "h": 611
+        "h": 611,
+        "visualization": true
       },
       {
         "src": "photos/pink-tray-01.webp",
@@ -556,16 +480,9 @@ window.works = [
         "alt": "Гладкая обратная сторона",
         "w": 787,
         "h": 1400
-      },
-      {
-        "src": "photos/pink-tray-03.webp",
-        "alt": "Край изделия сбоку",
-        "w": 787,
-        "h": 1400
       }
     ],
-    "cover": "studio/pink-tray-1.webp",
-    "styled": 2
+    "cover": "studio/pink-tray-1.webp"
   },
   {
     "id": "blue-decor",
@@ -577,13 +494,15 @@ window.works = [
         "src": "studio/blue-decor-1.webp",
         "alt": "Декор в морских оттенках · ИИ-визуализация 1",
         "w": 611,
-        "h": 611
+        "h": 611,
+        "visualization": true
       },
       {
         "src": "studio/blue-decor-2.webp",
         "alt": "Декор в морских оттенках · ИИ-визуализация 2",
         "w": 611,
-        "h": 611
+        "h": 611,
+        "visualization": true
       },
       {
         "src": "photos/vk-blue-decor-01.webp",
@@ -598,32 +517,13 @@ window.works = [
         "h": 1400
       },
       {
-        "src": "photos/blue-decor-02.webp",
-        "alt": "Круглый декор тёмно-синего цвета",
-        "w": 787,
-        "h": 1400
-      },
-      {
-        "src": "photos/blue-decor-03.webp",
-        "alt": "Сине-зелёные варианты рядом",
-        "w": 1143,
-        "h": 645
-      },
-      {
         "src": "photos/blue-decor-04.webp",
         "alt": "Голубой и тёмный варианты",
         "w": 787,
         "h": 1400
-      },
-      {
-        "src": "photos/blue-decor-05.webp",
-        "alt": "Синяя поверхность с цветными деталями",
-        "w": 787,
-        "h": 1400
       }
     ],
-    "cover": "studio/blue-decor-1.webp",
-    "styled": 2
+    "cover": "studio/blue-decor-1.webp"
   },
   {
     "id": "contrast-decor",
@@ -635,13 +535,15 @@ window.works = [
         "src": "studio/contrast-decor-1.webp",
         "alt": "Чёрный декор с белым рисунком · ИИ-визуализация 1",
         "w": 611,
-        "h": 611
+        "h": 611,
+        "visualization": true
       },
       {
         "src": "studio/contrast-decor-2.webp",
         "alt": "Чёрный декор с белым рисунком · ИИ-визуализация 2",
         "w": 611,
-        "h": 611
+        "h": 611,
+        "visualization": true
       },
       {
         "src": "photos/contrast-decor-01.webp",
@@ -656,8 +558,7 @@ window.works = [
         "h": 1202
       }
     ],
-    "cover": "studio/contrast-decor-1.webp",
-    "styled": 2
+    "cover": "studio/contrast-decor-1.webp"
   },
   {
     "id": "floral-set",
@@ -669,23 +570,19 @@ window.works = [
         "src": "studio/floral-set-1.webp",
         "alt": "Тёмный набор с цветами · ИИ-визуализация 1",
         "w": 611,
-        "h": 611
+        "h": 611,
+        "visualization": true
       },
       {
         "src": "studio/floral-set-2.webp",
         "alt": "Тёмный набор с цветами · ИИ-визуализация 2",
         "w": 611,
-        "h": 611
+        "h": 611,
+        "visualization": true
       },
       {
         "src": "photos/vk-floral-set-01.webp",
         "alt": "Набор с цветами: большой и круглый элементы",
-        "w": 640,
-        "h": 853
-      },
-      {
-        "src": "photos/vk-floral-set-02.webp",
-        "alt": "Фигурный край большого элемента",
         "w": 640,
         "h": 853
       },
@@ -702,8 +599,7 @@ window.works = [
         "h": 853
       }
     ],
-    "cover": "studio/floral-set-1.webp",
-    "styled": 2
+    "cover": "studio/floral-set-1.webp"
   },
   {
     "id": "holiday-deer",
@@ -715,13 +611,15 @@ window.works = [
         "src": "studio/holiday-deer-1.webp",
         "alt": "Ёлочные игрушки с оленями · ИИ-визуализация 1",
         "w": 611,
-        "h": 611
+        "h": 611,
+        "visualization": true
       },
       {
         "src": "studio/holiday-deer-2.webp",
         "alt": "Ёлочные игрушки с оленями · ИИ-визуализация 2",
         "w": 611,
-        "h": 611
+        "h": 611,
+        "visualization": true
       },
       {
         "src": "photos/holiday-deer-01.webp",
@@ -736,26 +634,13 @@ window.works = [
         "h": 1223
       },
       {
-        "src": "photos/holiday-deer-03.webp",
-        "alt": "Олени крупным планом",
-        "w": 787,
-        "h": 1400
-      },
-      {
         "src": "photos/holiday-deer-04.webp",
         "alt": "Тёмные фигурки оленей",
         "w": 787,
         "h": 1400
-      },
-      {
-        "src": "photos/holiday-deer-05.webp",
-        "alt": "Светлая игрушка с лентой",
-        "w": 787,
-        "h": 1400
       }
     ],
-    "cover": "studio/holiday-deer-1.webp",
-    "styled": 2
+    "cover": "studio/holiday-deer-1.webp"
   },
   {
     "id": "winter-figures",
@@ -767,35 +652,19 @@ window.works = [
         "src": "studio/winter-figures-1.webp",
         "alt": "Ёлочные игрушки с лентами · ИИ-визуализация 1",
         "w": 611,
-        "h": 611
+        "h": 611,
+        "visualization": true
       },
       {
         "src": "studio/winter-figures-2.webp",
         "alt": "Ёлочные игрушки с лентами · ИИ-визуализация 2",
         "w": 611,
-        "h": 611
+        "h": 611,
+        "visualization": true
       },
       {
         "src": "photos/winter-figures-01.webp",
         "alt": "Синяя игрушка с матрёшкой",
-        "w": 787,
-        "h": 1400
-      },
-      {
-        "src": "photos/winter-figures-02.webp",
-        "alt": "Прозрачные фигурки с золотистыми деталями",
-        "w": 755,
-        "h": 1400
-      },
-      {
-        "src": "photos/winter-figures-03.webp",
-        "alt": "Светлые украшения с красными лентами",
-        "w": 787,
-        "h": 1400
-      },
-      {
-        "src": "photos/winter-figures-04.webp",
-        "alt": "Деталь игрушки с цветами",
         "w": 787,
         "h": 1400
       },
@@ -812,8 +681,7 @@ window.works = [
         "h": 1400
       }
     ],
-    "cover": "studio/winter-figures-1.webp",
-    "styled": 2
+    "cover": "studio/winter-figures-1.webp"
   },
   {
     "id": "lilac-figures",
@@ -825,13 +693,15 @@ window.works = [
         "src": "studio/lilac-figures-1.webp",
         "alt": "Сиреневые фигурки · ИИ-визуализация 1",
         "w": 611,
-        "h": 611
+        "h": 611,
+        "visualization": true
       },
       {
         "src": "studio/lilac-figures-2.webp",
         "alt": "Сиреневые фигурки · ИИ-визуализация 2",
         "w": 611,
-        "h": 611
+        "h": 611,
+        "visualization": true
       },
       {
         "src": "photos/lilac-figures-01.webp",
@@ -850,16 +720,9 @@ window.works = [
         "alt": "Сиреневые фигурки в коробке",
         "w": 787,
         "h": 1400
-      },
-      {
-        "src": "photos/lilac-figures-04.webp",
-        "alt": "Упакованный набор",
-        "w": 787,
-        "h": 1400
       }
     ],
-    "cover": "studio/lilac-figures-1.webp",
-    "styled": 2
+    "cover": "studio/lilac-figures-1.webp"
   },
   {
     "id": "beaded-bag",
@@ -871,29 +734,26 @@ window.works = [
         "src": "studio/beaded-bag-hero.webp",
         "alt": "Сумка из бусин · ИИ-визуализация 1",
         "w": 1254,
-        "h": 1254
+        "h": 1254,
+        "visualization": true
       },
       {
         "src": "studio/beaded-bag-1.webp",
         "alt": "Сумка из бусин · ИИ-визуализация 2",
         "w": 611,
-        "h": 611
+        "h": 611,
+        "visualization": true
       },
       {
         "src": "studio/beaded-bag-2.webp",
         "alt": "Сумка из бусин · ИИ-визуализация 3",
         "w": 611,
-        "h": 611
+        "h": 611,
+        "visualization": true
       },
       {
         "src": "photos/beaded-bag-01.webp",
         "alt": "Сумка с ручками",
-        "w": 787,
-        "h": 1400
-      },
-      {
-        "src": "photos/beaded-bag-02.webp",
-        "alt": "Другой ракурс сумки",
         "w": 787,
         "h": 1400
       },
@@ -910,8 +770,7 @@ window.works = [
         "h": 1400
       }
     ],
-    "cover": "studio/beaded-bag-hero.webp",
-    "styled": 3
+    "cover": "studio/beaded-bag-hero.webp"
   },
   {
     "id": "candles",
@@ -923,13 +782,15 @@ window.works = [
         "src": "studio/candles-1.webp",
         "alt": "Свечи в круглых ёмкостях · ИИ-визуализация 1",
         "w": 611,
-        "h": 611
+        "h": 611,
+        "visualization": true
       },
       {
         "src": "studio/candles-2.webp",
         "alt": "Свечи в круглых ёмкостях · ИИ-визуализация 2",
         "w": 611,
-        "h": 611
+        "h": 611,
+        "visualization": true
       },
       {
         "src": "photos/candles-01.webp",
@@ -944,54 +805,36 @@ window.works = [
         "h": 1400
       }
     ],
-    "cover": "studio/candles-1.webp",
-    "styled": 2
+    "cover": "studio/candles-1.webp"
   },
   {
     "id": "decor-details",
-    "title": "Цвет и фактура",
+    "title": "Блюдо с золотистым рельефом",
     "category": "Декор",
-    "description": "Дополнительные работы и детали из мастерской.",
+    "description": "Фигурный край и тонкие переливы от центра к краям.",
     "media": [
       {
         "src": "studio/decor-details-1.webp",
         "alt": "Цвет и фактура · ИИ-визуализация 1",
         "w": 611,
-        "h": 611
+        "h": 611,
+        "visualization": true
       },
       {
         "src": "studio/decor-details-2.webp",
         "alt": "Цвет и фактура · ИИ-визуализация 2",
         "w": 611,
-        "h": 611
+        "h": 611,
+        "visualization": true
       },
       {
         "src": "photos/decor-details-01.webp",
         "alt": "Рельефное изделие с золотистым рисунком",
         "w": 1143,
         "h": 645
-      },
-      {
-        "src": "photos/decor-details-02.webp",
-        "alt": "Красные и синие детали с цепочками",
-        "w": 787,
-        "h": 1400
-      },
-      {
-        "src": "photos/decor-details-03.webp",
-        "alt": "Синее кольцо крупным планом",
-        "w": 787,
-        "h": 1400
-      },
-      {
-        "src": "photos/decor-details-04.webp",
-        "alt": "Изделия в подарочных коробках",
-        "w": 787,
-        "h": 1400
       }
     ],
-    "cover": "studio/decor-details-1.webp",
-    "styled": 2
+    "cover": "studio/decor-details-1.webp"
   },
   {
     "id": "gold-slot-stands",
@@ -1004,23 +847,19 @@ window.works = [
         "src": "studio/gold-slot-stands-1.webp",
         "alt": "Подставки с прорезью · ИИ-визуализация 1",
         "w": 611,
-        "h": 611
+        "h": 611,
+        "visualization": true
       },
       {
         "src": "studio/gold-slot-stands-2.webp",
         "alt": "Подставки с прорезью · ИИ-визуализация 2",
         "w": 611,
-        "h": 611
+        "h": 611,
+        "visualization": true
       },
       {
         "src": "photos/vk-gold-slot-stands-01.webp",
         "alt": "Несколько подставок с прорезью рядом",
-        "w": 640,
-        "h": 853
-      },
-      {
-        "src": "photos/vk-gold-slot-stands-02.webp",
-        "alt": "Тёмный вариант крупным планом",
         "w": 640,
         "h": 853
       },
@@ -1036,8 +875,7 @@ window.works = [
         "w": 640,
         "h": 853
       }
-    ],
-    "styled": 2
+    ]
   },
   {
     "id": "inscription-stand",
@@ -1050,13 +888,15 @@ window.works = [
         "src": "studio/inscription-stand-1.webp",
         "alt": "Тёмная подставка с надписью · ИИ-визуализация 1",
         "w": 611,
-        "h": 611
+        "h": 611,
+        "visualization": true
       },
       {
         "src": "studio/inscription-stand-2.webp",
         "alt": "Тёмная подставка с надписью · ИИ-визуализация 2",
         "w": 611,
-        "h": 611
+        "h": 611,
+        "visualization": true
       },
       {
         "src": "photos/vk-inscription-stand-01.webp",
@@ -1071,19 +911,12 @@ window.works = [
         "h": 853
       },
       {
-        "src": "photos/vk-inscription-stand-03.webp",
-        "alt": "Подставка с аксессуарами",
-        "w": 640,
-        "h": 853
-      },
-      {
         "src": "photos/vk-inscription-stand-04.webp",
         "alt": "Ещё один ракурс подставки в композиции",
         "w": 640,
         "h": 853
       }
-    ],
-    "styled": 2
+    ]
   },
   {
     "id": "red-inscription-stand",
@@ -1096,13 +929,15 @@ window.works = [
         "src": "studio/red-inscription-stand-1.webp",
         "alt": "Красная подставка с надписью · ИИ-визуализация 1",
         "w": 611,
-        "h": 611
+        "h": 611,
+        "visualization": true
       },
       {
         "src": "studio/red-inscription-stand-2.webp",
         "alt": "Красная подставка с надписью · ИИ-визуализация 2",
         "w": 611,
-        "h": 611
+        "h": 611,
+        "visualization": true
       },
       {
         "src": "photos/vk-red-inscription-stand-01.webp",
@@ -1116,8 +951,7 @@ window.works = [
         "w": 640,
         "h": 941
       }
-    ],
-    "styled": 2
+    ]
   },
   {
     "id": "blue-oval-stand",
@@ -1130,13 +964,15 @@ window.works = [
         "src": "studio/blue-oval-stand-1.webp",
         "alt": "Бирюзовая овальная подставка · ИИ-визуализация 1",
         "w": 611,
-        "h": 611
+        "h": 611,
+        "visualization": true
       },
       {
         "src": "studio/blue-oval-stand-2.webp",
         "alt": "Бирюзовая овальная подставка · ИИ-визуализация 2",
         "w": 611,
-        "h": 611
+        "h": 611,
+        "visualization": true
       },
       {
         "src": "photos/vk-blue-oval-stand-01.webp",
@@ -1144,8 +980,7 @@ window.works = [
         "w": 1280,
         "h": 591
       }
-    ],
-    "styled": 2
+    ]
   },
   {
     "id": "blue-rectangle-stand",
@@ -1158,13 +993,15 @@ window.works = [
         "src": "studio/blue-rectangle-stand-1.webp",
         "alt": "Синяя прямоугольная подставка · ИИ-визуализация 1",
         "w": 611,
-        "h": 611
+        "h": 611,
+        "visualization": true
       },
       {
         "src": "studio/blue-rectangle-stand-2.webp",
         "alt": "Синяя прямоугольная подставка · ИИ-визуализация 2",
         "w": 611,
-        "h": 611
+        "h": 611,
+        "visualization": true
       },
       {
         "src": "photos/vk-blue-rectangle-stand-01.webp",
@@ -1172,8 +1009,7 @@ window.works = [
         "w": 640,
         "h": 854
       }
-    ],
-    "styled": 2
+    ]
   },
   {
     "id": "sea-serving-board",
@@ -1186,13 +1022,15 @@ window.works = [
         "src": "studio/sea-serving-board-1.webp",
         "alt": "Доска с морской волной · ИИ-визуализация 1",
         "w": 611,
-        "h": 611
+        "h": 611,
+        "visualization": true
       },
       {
         "src": "studio/sea-serving-board-2.webp",
         "alt": "Доска с морской волной · ИИ-визуализация 2",
         "w": 611,
-        "h": 611
+        "h": 611,
+        "visualization": true
       },
       {
         "src": "photos/vk-sea-serving-board-01.webp",
@@ -1206,8 +1044,7 @@ window.works = [
         "w": 640,
         "h": 853
       }
-    ],
-    "styled": 2
+    ]
   },
   {
     "id": "mini-vases",
@@ -1220,13 +1057,15 @@ window.works = [
         "src": "studio/mini-vases-1.webp",
         "alt": "Мини-вазы в пастельных тонах · ИИ-визуализация 1",
         "w": 611,
-        "h": 611
+        "h": 611,
+        "visualization": true
       },
       {
         "src": "studio/mini-vases-2.webp",
         "alt": "Мини-вазы в пастельных тонах · ИИ-визуализация 2",
         "w": 611,
-        "h": 611
+        "h": 611,
+        "visualization": true
       },
       {
         "src": "photos/vk-mini-vases-01.webp",
@@ -1234,8 +1073,7 @@ window.works = [
         "w": 614,
         "h": 1137
       }
-    ],
-    "styled": 2
+    ]
   },
   {
     "id": "easter-eggs",
@@ -1248,13 +1086,15 @@ window.works = [
         "src": "studio/easter-eggs-1.webp",
         "alt": "Пасхальные фигурки · ИИ-визуализация 1",
         "w": 611,
-        "h": 611
+        "h": 611,
+        "visualization": true
       },
       {
         "src": "studio/easter-eggs-2.webp",
         "alt": "Пасхальные фигурки · ИИ-визуализация 2",
         "w": 611,
-        "h": 611
+        "h": 611,
+        "visualization": true
       },
       {
         "src": "photos/vk-easter-eggs-01.webp",
@@ -1262,8 +1102,7 @@ window.works = [
         "w": 1280,
         "h": 591
       }
-    ],
-    "styled": 2
+    ]
   },
   {
     "id": "spring-gift-sets",
@@ -1276,13 +1115,15 @@ window.works = [
         "src": "studio/spring-gift-sets-1.webp",
         "alt": "Светлые подарочные наборы · ИИ-визуализация 1",
         "w": 611,
-        "h": 611
+        "h": 611,
+        "visualization": true
       },
       {
         "src": "studio/spring-gift-sets-2.webp",
         "alt": "Светлые подарочные наборы · ИИ-визуализация 2",
         "w": 611,
-        "h": 611
+        "h": 611,
+        "visualization": true
       },
       {
         "src": "photos/vk-spring-gift-sets-01.webp",
@@ -1296,8 +1137,7 @@ window.works = [
         "w": 1280,
         "h": 590
       }
-    ],
-    "styled": 2
+    ]
   },
   {
     "id": "sculptural-decor",
@@ -1310,13 +1150,15 @@ window.works = [
         "src": "studio/sculptural-decor-1.webp",
         "alt": "Фигурный декор на подставках · ИИ-визуализация 1",
         "w": 611,
-        "h": 611
+        "h": 611,
+        "visualization": true
       },
       {
         "src": "studio/sculptural-decor-2.webp",
         "alt": "Фигурный декор на подставках · ИИ-визуализация 2",
         "w": 611,
-        "h": 611
+        "h": 611,
+        "visualization": true
       },
       {
         "src": "photos/vk-sculptural-decor-01.webp",
@@ -1330,8 +1172,7 @@ window.works = [
         "w": 1280,
         "h": 591
       }
-    ],
-    "styled": 2
+    ]
   },
   {
     "id": "gold-edge-rosette",
@@ -1344,13 +1185,15 @@ window.works = [
         "src": "studio/gold-edge-rosette-1.webp",
         "alt": "Прозрачная розетка с золотистым краем · ИИ-визуализация 1",
         "w": 611,
-        "h": 611
+        "h": 611,
+        "visualization": true
       },
       {
         "src": "studio/gold-edge-rosette-2.webp",
         "alt": "Прозрачная розетка с золотистым краем · ИИ-визуализация 2",
         "w": 611,
-        "h": 611
+        "h": 611,
+        "visualization": true
       },
       {
         "src": "photos/vk-gold-edge-rosette-01.webp",
@@ -1358,8 +1201,7 @@ window.works = [
         "w": 640,
         "h": 854
       }
-    ],
-    "styled": 2
+    ]
   },
   {
     "id": "dark-oval-stand",
@@ -1372,13 +1214,15 @@ window.works = [
         "src": "studio/dark-oval-stand-1.webp",
         "alt": "Тёмная овальная подставка · ИИ-визуализация 1",
         "w": 611,
-        "h": 611
+        "h": 611,
+        "visualization": true
       },
       {
         "src": "studio/dark-oval-stand-2.webp",
         "alt": "Тёмная овальная подставка · ИИ-визуализация 2",
         "w": 611,
-        "h": 611
+        "h": 611,
+        "visualization": true
       },
       {
         "src": "photos/vk-dark-oval-stand-01.webp",
@@ -1386,7 +1230,6 @@ window.works = [
         "w": 640,
         "h": 853
       }
-    ],
-    "styled": 2
+    ]
   }
 ];
