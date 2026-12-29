@@ -19,7 +19,7 @@ html.smol-splash-out #smol-splash{opacity:0;pointer-events:none}
  const root=document.documentElement;
  const isPreview=window.parent!==window||new URLSearchParams(location.search).get('workshop-preview')==='1';
  if(isPreview)return;
- const key='smolenka-splash-20261229';
+ const key='smolenka-gallery-splash-20261229';
  let seen=false;try{seen=sessionStorage.getItem(key)==='1'}catch{}
  const nav=performance.getEntriesByType('navigation')[0];
  if(seen&&nav?.type!=='reload')return;
