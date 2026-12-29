@@ -549,45 +549,10 @@
       "cover": "studio\/blue-decor-1.webp"
     },
     {
-      "id": "contrast-decor",
-      "title": "Чёрный декор с белым рисунком",
-      "category": "Декор",
-      "description": "Контрастные линии и фигурные края.",
-      "media": [
-        {
-          "src": "studio\/contrast-decor-1.webp",
-          "alt": "Чёрный декор с белым рисунком · Кадр 1",
-          "w": 611,
-          "h": 611,
-          "visualization": true
-        },
-        {
-          "src": "studio\/contrast-decor-2.webp",
-          "alt": "Чёрный декор с белым рисунком · Кадр 2",
-          "w": 611,
-          "h": 611,
-          "visualization": true
-        },
-        {
-          "src": "photos\/contrast-decor-01.webp",
-          "alt": "Тёмное изделие с белыми линиями",
-          "w": 787,
-          "h": 1400
-        },
-        {
-          "src": "photos\/contrast-decor-02.webp",
-          "alt": "Прямоугольный вариант с белым рисунком",
-          "w": 900,
-          "h": 1202
-        }
-      ],
-      "cover": "studio\/contrast-decor-1.webp"
-    },
-    {
       "id": "floral-set",
-      "title": "Тёмный набор с цветами",
+      "title": "Набор для студии- фруктовница и подставка под стаканчики ",
       "category": "Декор",
-      "description": "Цветочные детали на тёмном фоне: большой элемент и круглые варианты.",
+      "description": "Сухоцветы в смоле ",
       "media": [
         {
           "src": "studio\/floral-set-1.webp",
