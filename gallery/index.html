@@ -1,5 +1,51 @@
 <!doctype html>
 <html lang="ru"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- Lightweight, inline first-paint splash. No remote assets. -->
+<style id="smol-splash-style">
+#smol-splash{display:none}
+html.smol-splash-on #smol-splash{display:grid;position:fixed;inset:0;z-index:2147483647;place-items:center;background:radial-gradient(ellipse at 50% 43%,#fff9ed 0,#f8e9d1 72%,#f2dfbe 100%);opacity:1;transition:opacity .24s cubic-bezier(.2,.8,.2,1);touch-action:none}
+#smol-splash svg{display:block;width:clamp(72px,19vw,93px);height:auto;overflow:visible}
+#smol-splash .smol-stroke{stroke-dasharray:1;stroke-dashoffset:1;animation:smol-line .64s cubic-bezier(.45,.08,.28,1) forwards}
+#smol-splash .smol-stroke-2{animation-duration:.25s;animation-delay:.57s}
+#smol-splash .smol-stroke-3{animation-duration:.28s;animation-delay:.77s}
+html.smol-splash-out #smol-splash{opacity:0;pointer-events:none}
+@keyframes smol-line{to{stroke-dashoffset:0}}
+@media(prefers-reduced-motion:reduce){#smol-splash .smol-stroke{animation:none;stroke-dashoffset:0}html.smol-splash-on #smol-splash{transition:none}}
+</style>
+<script>
+(()=>{try{
+ const root=document.documentElement;
+ const isPreview=window.parent!==window||new URLSearchParams(location.search).get('workshop-preview')==='1';
+ if(isPreview)return;
+ const key='smolenka-splash-20261229';
+ let seen=false;try{seen=sessionStorage.getItem(key)==='1'}catch{}
+ const nav=performance.getEntriesByType('navigation')[0];
+ if(seen&&nav?.type!=='reload')return;
+ const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const began=performance.now(),minimum=reduced?0:1050,fade=reduced?0:250;
+ let closing=false;root.classList.add('smol-splash-on');
+ const finish=()=>{if(closing)return;closing=true;clearTimeout(hard);
+  root.classList.add('smol-splash-out');
+  setTimeout(()=>{root.classList.remove('smol-splash-on','smol-splash-out');
+   try{sessionStorage.setItem(key,'1')}catch{}
+  },fade);
+ };
+ // Never leave a visitor trapped on the splash if a resource fails or is very slow.
+ const hard=setTimeout(finish,4200);
+ const startReady=()=>{
+  const ready=window.catalogReady||Promise.resolve();
+  const fonts=document.fonts?document.fonts.ready:Promise.resolve();
+  const loaded=document.readyState==='complete'?Promise.resolve():new Promise(r=>window.addEventListener('load',r,{once:true}));
+  Promise.allSettled([ready,fonts,loaded]).then(()=>requestAnimationFrame(()=>requestAnimationFrame(()=>{
+    setTimeout(finish,Math.max(0,minimum-(performance.now()-began)));
+  })));
+ };
+ document.addEventListener('DOMContentLoaded',startReady,{once:true});
+}catch{} })();
+</script>
+
 <style id="interaction-guard">
 html, body, body * {
   -webkit-user-select: none !important;
@@ -47,20 +93,23 @@ input, textarea, [contenteditable]:not([contenteditable="false"]),
   });
 })();
 </script>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Галерея работ Ольги · СмОленька</title>
-<meta name="description" content="Авторские изделия Ольги из эпоксидной смолы. Фотографии изделий мастерской «СмОленька».">
+
+<title>Галерея работ Ольги · СмОленька.art</title>
+<meta name="description" content="Авторские изделия Ольги из эпоксидной смолы. Фотографии изделий мастерской «СмОленька.art».">
 <meta name="theme-color" content="#fff3de"><meta name="color-scheme" content="only light">
-<link rel="icon" href="logo.svg"><link rel="stylesheet" href="style.css?v=cms1">
-<script defer src="../links.js?v=brand3"></script><script defer src="view.js?v=brand3"></script>
+<link rel="preload" href="/gallery/title.woff" as="font" type="font/woff" crossorigin>
+<link rel="icon" href="logo.svg"><link rel="stylesheet" href="style.css?v=contacts4">
+<script defer src="../links.js?v=contacts4"></script><script defer src="view.js?v=contacts4"></script>
 </head>
 <body>
+<div id="smol-splash" role="status" aria-label="Загрузка страницы СмОленька.art"><svg viewBox="120.98 18.12 33 46.4" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><path class="smol-stroke smol-stroke-1" pathLength="1" transform="matrix(.1,0,0,-.1,0,150.87087)" d="M1308.8 879C1257.8 879 1226.8 943 1226.8 1010 1226.8 1087 1279.8 1109 1279.8 1170 1279.8 1185 1275.8 1199 1275.8 1214 1275.8 1268.6762 1320.1238 1313 1374.8 1313 1429.4762 1313 1473.8 1268.6762 1473.8 1214 1473.8 1199 1469.8 1185 1469.8 1170 1469.8 1109 1522.8 1087 1522.8 1010 1522.8 943 1491.8 879 1440.8 879Z" fill="none" stroke="#936427" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/><path class="smol-stroke smol-stroke-2" pathLength="1" transform="matrix(.1,0,0,-.1,0,150.87087)" d="M1438.8 1214C1438.8 1178.6538 1410.1463 1150 1374.8 1150 1339.4537 1150 1310.8 1178.6538 1310.8 1214 1310.8 1249.3462 1339.4537 1278 1374.8 1278 1410.1463 1278 1438.8 1249.3462 1438.8 1214Z" fill="none" stroke="#936427" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/><path class="smol-stroke smol-stroke-3" pathLength="1" transform="matrix(.1,0,0,-.1,0,150.87087)" d="M1234.8 1056C1292.8 1056 1337.8 1097 1374.8 1150 1411.8 1097 1456.8 1056 1514.8 1056" fill="none" stroke="#936427" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
 <header>
 <div class="bar">
-<a class="brand" href="../" aria-label="СмОленька — визитка"><img src="logo.svg" alt=""><img src="brand.png" alt="СмОленька"></a>
+<a class="brand" href="../" aria-label="СмОленька.art — визитка"><img src="logo.svg" alt=""><span class="editable-gallery-wordmark">СмОленька.art</span></a>
 <nav aria-label="Контакты">
-<a class="phone" href="tel:+79125769228"><svg viewBox="0 0 24 24"><path d="M5 3h4l2 5-3 2q2 4 6 6l2-3 5 2v4q0 2-3 2A18 18 0 0 1 3 6q0-3 2-3Z"/></svg>+7 912 576-92-28</a>
-<a data-social="vk" aria-label="ВКонтакте" href="https://vk.ru/vremy.art2311">VK</a>
+<a class="phone" hidden><svg viewBox="0 0 24 24"><path d="M5 3h4l2 5-3 2q2 4 6 6l2-3 5 2v4q0 2-3 2A18 18 0 0 1 3 6q0-3 2-3Z"/></svg>Телефон</a>
+<a data-social="vk" aria-label="ВКонтакте" href="https://vk.ru/smolenka.art2311">VK</a>
+<a data-social="max" aria-label="MAX" href="https://max.ru/u/f9LHodD0cOIPcsUTIoBRPW59T2A7QlNnQYbj5jPFVEwqyEn6qC7yST8PILo">MAX</a>
 <a data-social="telegram" aria-label="Telegram" href="https://t.me/EpoxyArt2311"><svg viewBox="0 0 24 24"><path d="m2 10 20-7-4 18-7-6-4 3 1-6Z M8 12l8-5-5 8"/></svg></a>
 <a data-social="instagram" aria-label="Instagram" href="https://www.instagram.com/smolen.ka.2311"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".55"/></svg></a>
 </nav></div>

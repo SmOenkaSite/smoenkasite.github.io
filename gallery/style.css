@@ -141,3 +141,24 @@ nav{flex-wrap:wrap;justify-content:flex-end}
 #work-desc,.featured-copy p{white-space:pre-line}
 .caption,#name,.featured-copy h2,.featured-copy p,#work-desc{overflow-wrap:anywhere}
 @media(max-width:600px){.bar{flex-wrap:wrap;gap:10px;justify-content:center}nav{justify-content:center}}
+
+@font-face{font-family:SmolenkaTitle;src:url('/gallery/title.woff') format('woff');font-weight:400;font-display:swap}
+.brand .editable-gallery-wordmark:not([data-brand-custom]){white-space:nowrap;overflow-wrap:normal}.brand .editable-gallery-wordmark{display:block;width:202px;max-width:calc(100vw - 85px);min-width:0;color:#69421d;font:400 clamp(28px,calc(2vw + 22px),34px)/1 SmolenkaTitle,Georgia,serif;letter-spacing:-.025em;overflow-wrap:anywhere;text-align:left}
+@media(max-width:850px){.brand .editable-gallery-wordmark{width:158px}}
+@media(max-width:700px){.brand .editable-gallery-wordmark{width:175px}}
+.catalog-retry{grid-column:1/-1;text-align:center;padding:30px 12px;font-size:16px}
+.catalog-retry button{display:inline-block;margin:12px;padding:12px 22px;background:#15564a;color:white;border:0;border-radius:20px;cursor:pointer;font:inherit}
+
+html[data-smol-accent="1"]{--green:var(--smol-accent)}
+html[data-smol-title="1"]{--brown:var(--smol-title)}
+html[data-smol-title="1"] .brand .editable-gallery-wordmark{color:var(--brown)}
+html[data-smol-accent="1"] :is(.featured-badge,.work-contact,#filters [aria-pressed=true],.cta,.tag){background:var(--smol-accent);color:var(--smol-accent-ink)}
+html[data-smol-accent="1"] .thumb[aria-current=true]{border-color:var(--smol-accent);box-shadow:inset 0 0 0 1px var(--smol-accent)}
+html[data-smol-detail="1"]{--gold:var(--smol-detail)}
+html[data-smol-detail="1"] :is(nav a:not(.phone),#filters button,.featured,.featured-badge){border-color:var(--smol-detail)}
+html[data-smol-radius="1"] :is(.frame,.featured,#stage){border-radius:var(--smol-radius)}
+html[data-smol-grid="compact"] #grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+html[data-smol-grid="wide"] #grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:850px){html[data-smol-grid="compact"] #grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:660px){html[data-smol-grid="wide"] #grid{grid-template-columns:minmax(0,1fr)}}
+html[data-smol-motion="off"] *,html[data-smol-motion="off"] *:before,html[data-smol-motion="off"] *:after{animation:none!important;transition:none!important}

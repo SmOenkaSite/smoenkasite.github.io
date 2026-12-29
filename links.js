@@ -1,11 +1,11 @@
 // Вставьте полный адрес с https:// между кавычками. Сохраните запятые.
 // Пустая строка оставляет плашку видимой с пометкой «Скоро».
 window.SMOLENKA = {
-  vk:        "https://vk.ru/vremy.art2311",
-  telegram:  "https://t.me/EpoxyArt2311",
-  max:       "",
-  instagram: "https://www.instagram.com/smolen.ka.2311",
-  gallery:   "https://smoenkasite.github.io/gallery/"
+  "gallery": "https://smoenkasite.github.io/gallery/",
+  "vk": "https://vk.ru/smolenka.art2311",
+  "max": "https://max.ru/u/f9LHodD0cOIPcsUTIoBRPW59T2A7QlNnQYbj5jPFVEwqyEn6qC7yST8PILo",
+  "instagram": "https://www.instagram.com/smolen.ka.2311",
+  "telegram": "https://t.me/EpoxyArt2311"
 };
 
 (() => {
@@ -42,53 +42,145 @@ window.SMOLENKA = {
 
 /* Editable brand names use the same local serif typeface as the original design. */
 window.renderSmolenkaBrand = (target, value, gallery = false) => {
- const name=String(value||'СмОленька').trim()||'СмОленька';
- const original='СмОленька';
- if(gallery)target.setAttribute('aria-label',name+' — визитка');
- else target.setAttribute('aria-label',name);
- if(name===original)return;
- if(!document.getElementById('editable-brand-style')){
-  const style=document.createElement('style');style.id='editable-brand-style';
-  style.textContent=`
-   @font-face{font-family:SmolenkaTitle;src:url('/gallery/title.woff') format('woff');font-weight:400;font-style:normal;font-display:swap}
-   .editable-wordmark{display:block;color:#68441f;font:400 60px/1 SmolenkaTitle,Georgia,serif;letter-spacing:-.025em;white-space:normal;overflow-wrap:anywhere;text-align:center;width:min(100%,300px);margin:0 auto}
-   .brand .editable-gallery-wordmark{display:block;width:202px;max-width:calc(100vw - 85px);min-width:0;color:#69421d;font:400 39px/1 SmolenkaTitle,Georgia,serif;letter-spacing:-.025em;overflow-wrap:anywhere;text-align:left}
-   @media(max-width:850px){.brand .editable-gallery-wordmark{width:158px}}
-   @media(max-width:700px){.brand .editable-gallery-wordmark{width:175px}}
-   @media(max-width:500px){.editable-wordmark{width:93%}}
-  `;document.head.append(style);
+ const name=String(value||'СмОленька.art').trim()||'СмОленька.art';
+ if(!target)return;
+ target.setAttribute('aria-label',gallery?name+' — визитка':name);
+ const previous=target.querySelector('.editable-wordmark,.editable-gallery-wordmark');
+ if(previous&&previous.textContent===name){
+   // Static text is already present; still fit it below after the font is ready.
+ }else if(previous){previous.textContent=name}
+ else{
+  const label=document.createElement('span');
+  label.className=gallery?'editable-gallery-wordmark':'editable-wordmark';label.textContent=name;
+  if(gallery){const image=target.querySelector('img+img');if(image)image.replaceWith(label);else target.append(label)}
+  else target.replaceChildren(label);
  }
- const label=document.createElement('span');
- label.className=gallery?'editable-gallery-wordmark':'editable-wordmark';
- label.textContent=name;
- if(gallery){
-  const image=target.querySelector('img+img');
-  if(image)image.replaceWith(label);else target.append(label);
- }else target.replaceChildren(label);
+ const label=target.querySelector('.editable-wordmark,.editable-gallery-wordmark');
+ if(!label)return;
+ if(target.__smolenkaFit){window.removeEventListener('resize',target.__smolenkaFit);target.__smolenkaFit=null}
+ // The ordinary public brand is rendered as the same static text from first paint.
+ // Use responsive CSS sizing for it; do not resize it when content.json arrives.
+ if(name==='СмОленька.art'){delete label.dataset.brandCustom;label.style.fontSize='';return}
+ label.dataset.brandCustom='1';
  const canvas=document.createElement('canvas'),ctx=canvas.getContext('2d');
+ if(!label||!ctx)return;
+ let scheduled=false;
  const fit=()=>{
-  if(!label.isConnected||!ctx)return;
-  const max=gallery?39:60,min=gallery?20:27;
-  const css=getComputedStyle(label);
-  ctx.font='400 '+max+'px '+css.fontFamily;
-  const width=ctx.measureText(name).width;
-  const available=label.clientWidth;
-  if(available>0&&width>0)label.style.fontSize=Math.max(min,Math.min(max,max*(available-2)/width))+'px';
+  if(!label.isConnected||scheduled)return;
+  scheduled=true;requestAnimationFrame(()=>{
+    scheduled=false;if(!label.isConnected)return;
+    const max=gallery?39:60,min=gallery?20:27;
+    const css=getComputedStyle(label);ctx.font='400 '+max+'px '+css.fontFamily;
+    const width=ctx.measureText(name).width,available=label.clientWidth;
+    if(available>0&&width>0){
+      const size=Math.round(Math.max(min,Math.min(max,max*(available-2)/width))*10)/10;
+      if(label.style.fontSize!==size+'px')label.style.fontSize=size+'px';
+    }
+  })
  };
+ // Fit on viewport changes, not element-height changes from our own font update.
+ if(target.__smolenkaFit)window.removeEventListener('resize',target.__smolenkaFit);
+ target.__smolenkaFit=fit;window.addEventListener('resize',fit,{passive:true});
  fit();if(document.fonts)document.fonts.ready.then(fit);
- if(typeof ResizeObserver==='function'){const observer=new ResizeObserver(fit);observer.observe(label);}
- else window.addEventListener('resize',fit,{passive:true});
 };
 
-window.catalogReady=fetch('/content.json',{cache:'no-cache'}).then(r=>{
- if(!r.ok)throw Error('catalog');return r.json()
-}).then(c=>{
+window.smolenkaPhone = value => {
+ const s=typeof value==='string'?value.trim():'';
+ if(!/^[+0-9 ()-]+$/.test(s))return '';
+ const p=s.replace(/[^+0-9]/g,'');
+ return /^\+?[0-9]{7,15}$/.test(p)?'tel:'+p:'';
+};
+// A draft may be supplied by the isolated workshop preview iframe, never on a top-level page.
+const query=new URLSearchParams(location.search),previewRev=query.get('rev')||'';
+const previewMode=window.parent!==window&&query.get('workshop-preview')==='1'&&/^[A-Za-z0-9_-]{8,128}$/.test(previewRev);
+let previewAssets=new Map(),previewScroll=0,previewSent=false,previewHead='';
+function previewPost(type,details={}){
+ if(previewMode)window.parent.postMessage({type,rev:previewRev,...details},location.origin);
+}
+window.smolenkaPreviewApplied=()=>{if(previewMode&&!previewSent){
+ previewSent=true;requestAnimationFrame(()=>{
+  if(previewScroll)window.scrollTo(0,previewScroll);
+  previewPost('smolenka-preview-applied');
+ })
+}};
+window.smolenkaPreviewError=()=>previewPost('smolenka-preview-error');
+function catalogSource(){
+ if(!previewMode)return fetch('/content.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error('catalog');return r.json()});
+ return new Promise((resolve,reject)=>{
+  const timeout=setTimeout(()=>{window.removeEventListener('message',receive);reject(Error('preview timeout'))},10000);
+  function receive(e){
+   if(e.source!==window.parent||e.origin!==location.origin||e.data?.type!=='smolenka-preview-data'||e.data.rev!==previewRev)return;
+   window.removeEventListener('message',receive);clearTimeout(timeout);
+   try{
+    if(!e.data.data||!Array.isArray(e.data.assets||[]))throw Error('draft');
+    const assets=e.data.assets||[];
+    if(assets.length>300)throw Error('assets');
+    let bytes=0;
+    for(const a of assets){
+      if(!a||!(/^(photos|studio)\/[a-zA-Z0-9_-]+\.webp$/).test(a.src)||!(a.blob instanceof Blob)||a.blob.type!=='image/webp'||a.blob.size>15000000)throw Error('asset');
+      bytes+=a.blob.size;if(bytes>120000000)throw Error('assets');
+      previewAssets.set(a.src,a.blob);
+    }
+    previewScroll=Math.max(0,Math.min(10000000,Number(e.data.scrollY)||0));
+    previewHead=/^[a-f0-9]{40}$/i.test(e.data.head||'')?e.data.head:'';
+    window.smolenkaPreviewFocus=typeof e.data.focusId==='string'?e.data.focusId:'';
+    resolve(e.data.data);
+   }catch(error){reject(error)}
+  }
+  window.addEventListener('message',receive);previewPost('smolenka-preview-ready')
+ })
+}
+if(previewMode){
+ document.addEventListener('click',e=>{
+  const a=e.target.closest?.('a[href]');if(!a)return;
+  e.preventDefault();e.stopPropagation();previewPost('smolenka-preview-link',{label:a.getAttribute('aria-label')||a.textContent.trim()})
+ },true);
+ document.addEventListener('auxclick',e=>{if(e.target.closest?.('a[href]')){e.preventDefault();e.stopPropagation()}},true);
+ let pending=false;window.addEventListener('scroll',()=>{if(!pending){pending=true;requestAnimationFrame(()=>{pending=false;previewPost('smolenka-preview-scroll',{scrollY:window.scrollY})})}},{passive:true});
+}
+window.smolenkaPhotoPath=src=>previewMode?(previewAssets.get(src)||(previewHead?'https://raw.githubusercontent.com/SmOenkaSite/smoenkasite.github.io/'+previewHead+'/gallery/'+src:src)):src;
+window.applySmolenkaTheme=theme=>{
+ if(!theme||typeof theme!=='object')return;
+ const root=document.documentElement;
+ const colors={accent:'--smol-accent',title:'--smol-title',detail:'--smol-detail'};
+ const contrast=hex=>{
+  const rgb=hex.match(/.{2}/g).slice(0,3).map(v=>parseInt(v,16)/255);
+  const lum=rgb.map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4).reduce((sum,v,i)=>sum+v*[.2126,.7152,.0722][i],0);
+  return lum>.179?'#172b27':'#fff';
+ };
+ for(const [field,prop] of Object.entries(colors)){
+  const value=theme[field];if(typeof value!=='string'||!/^#[0-9a-f]{6}$/i.test(value))continue;
+  root.style.setProperty(prop,value);root.dataset['smol'+field[0].toUpperCase()+field.slice(1)]='1';
+  if(field==='accent')root.style.setProperty('--smol-accent-ink',contrast(value.slice(1)))
+ }
+ if(Number.isFinite(theme.radius)&&theme.radius>=0&&theme.radius<=28){root.style.setProperty('--smol-radius',Math.round(theme.radius)+'px');root.dataset.smolRadius='1'}
+ if(['default','compact','wide'].includes(theme.grid))root.dataset.smolGrid=theme.grid;
+ if(theme.motion===false){root.dataset.smolMotion='off';window.dispatchEvent(new Event('smolenka-theme'))}
+};
+window.catalogReady=catalogSource().then(c=>{
  const url=s=>{try{const u=new URL(s);return u.protocol==='https:'&&!u.username&&!u.password?u.href:''}catch{return ''}};
- for(const l of c.links)l.url=url(l.url);
+ if(!c||!Array.isArray(c.links)||!Array.isArray(c.works))throw Error('catalog');
+ if(previewMode){c.brand=String(c.brand||'СмОленька.art');c.heading=String(c.heading||'Галерея работ')}
+ if(typeof c.brand!=='string'||!c.brand.trim()||typeof c.heading!=='string'||!c.heading.trim())throw Error('catalog');
+ for(const l of c.links){
+  if(!l||typeof l.id!=='string'||typeof l.title!=='string')throw Error('catalog');
+  l.url=url(l.url);
+ }
+ const path=/^(photos|studio)\/[a-zA-Z0-9_-]+\.webp$/;
+ for(const w of c.works){
+  if(!w||typeof w.id!=='string'||typeof w.title!=='string'||typeof w.category!=='string'||!Array.isArray(w.media)||
+     w.media.some(f=>!f||typeof f.src!=='string'||!path.test(f.src))||
+     (w.media.length&&!w.media.some(f=>f.src===w.cover)))throw Error('catalog');
+ }
+ if(previewMode){
+  for(const [src,blob] of previewAssets)previewAssets.set(src,URL.createObjectURL(blob));
+  window.addEventListener('pagehide',()=>{for(const u of previewAssets.values())if(typeof u==='string')URL.revokeObjectURL(u)},{once:true});
+ }
+ window.applySmolenkaTheme(c.theme);
  const nav=document.querySelector('.links');
  if(!nav)return c;
  const originals=[...nav.querySelectorAll('[data-contact]')];
- const buttons=c.links.filter(l=>l.enabled).map(l=>{
+ const buttons=c.links.filter(l=>l.enabled===true).map(l=>{
  const source=originals.find(a=>a.dataset.contact===l.id),a=(source||originals[1]).cloneNode(true);
  if(!source)a.querySelector('.iconbox').textContent='↗';
  a.dataset.contact=l.id;a.classList.toggle('primary',!!l.primary);
@@ -102,5 +194,15 @@ window.catalogReady=fetch('/content.json',{cache:'no-cache'}).then(r=>{
  document.querySelector('.slogan').textContent=c.slogan;
  const share=document.querySelector('#share');share.style.display=c.share?'':'none';
  share.lastChild.textContent=c.shareText;
- window.dispatchEvent(new Event('resize'));return c
+ const phone=document.querySelector('#contact-phone'),tel=window.smolenkaPhone(c.phone);
+ if(phone){phone.hidden=!(c.showPhone&&tel);if(!phone.hidden){phone.href=tel;phone.querySelector('span').textContent=c.phone}else phone.removeAttribute('href')}
+ window.dispatchEvent(new Event('resize'));window.smolenkaPreviewApplied();return c
+});
+// Keep fallback links functional when the live catalogue is unavailable, and indicate their status.
+window.catalogReady.catch(()=>{
+ window.smolenkaPreviewError();
+ const n=document.querySelector('#catalog-note');
+ if(n){n.hidden=false;n.textContent='Не удалось обновить контакты. Показаны резервные ссылки, они могут быть неактуальны.'}
+ const h=document.querySelector('h1 .editable-wordmark');
+ if(h)window.renderSmolenkaBrand(h.parentElement,h.textContent);
 });

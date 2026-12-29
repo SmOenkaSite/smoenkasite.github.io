@@ -1,7 +1,7 @@
 'use strict';
-const prefix='smolenka-workshop-',version='1.0.0',bucket=prefix+version;
+const prefix='smolenka-workshop-',version='1.1.0',bucket=prefix+version;
 const entry=new URL('./',self.location).href;
-const integrity={"./":"DLvz/vTzlCEEb+8NCbKcgEsRmm/w5/chWY3Xi2hE7UY=","manifest.webmanifest":"04ocC87aQmFLjwZBs9oXYCuJVlEXvsWRm9ck65wrFv8=","icon-192.png":"/dL0Rla/e1JEEc2iI2DWe2C37T3MpdnMQ38OJPYOeJ4=","icon-512.png":"aRrC7RpmjS0ArK5gqeW3UQUvU1Mdw79yatrA1vijt9U="};
+const integrity={"./":"MWt4wAG3jUQijRmTlfmmfhs4Qf0gDnStTLJBPS1yR5k=","manifest.webmanifest":"04ocC87aQmFLjwZBs9oXYCuJVlEXvsWRm9ck65wrFv8=","icon-192.png":"/dL0Rla/e1JEEc2iI2DWe2C37T3MpdnMQ38OJPYOeJ4=","icon-512.png":"aRrC7RpmjS0ArK5gqeW3UQUvU1Mdw79yatrA1vijt9U="};
 self.addEventListener('install',event=>event.waitUntil((async()=>{
  const responses=await Promise.all(Object.entries(integrity).map(async ([name,digest])=>{
   const url=new URL(name,entry).href;

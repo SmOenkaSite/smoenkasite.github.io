@@ -15,7 +15,8 @@ q('h1').replaceChildren(words.join(' ')+' ',node('em','',end));q('.intro p').tex
 q('footer em').textContent=c.footer;q('footer a').textContent=c.back;filters.hidden=!c.filters;
 const nav=q('nav'),phone=q('.phone'),socials=[...nav.querySelectorAll('[data-social]')];
 nav.replaceChildren();
-if(c.showPhone&&c.phone){phone.lastChild.textContent=c.phone;phone.href='tel:'+c.phone.replace(/[^+0-9]/g,'');nav.append(phone)}
+const tel=window.smolenkaPhone(c.phone);
+if(c.showPhone&&tel){phone.hidden=false;phone.lastChild.textContent=c.phone;phone.href=tel;nav.append(phone)}
 for(const l of c.links.filter(l=>l.enabled&&l.url&&l.header)){
  let a=socials.find(s=>s.dataset.social===l.id)||node('a','',l.id==='max'?'MAX':l.title.slice(0,2));
  a.href=l.url;a.title=l.title;a.setAttribute('aria-label',l.title);nav.append(a)
@@ -30,7 +31,7 @@ function order(a,w){
 if(hero){
  featuredOpen.onclick=()=>open(hero,featuredOpen);
  featuredOpen.setAttribute('aria-label','Посмотреть фотографии · '+hero.title);
- const pic=featuredOpen.querySelector('img');pic.src=hero.cover;pic.alt=hero.title;
+ const pic=featuredOpen.querySelector('img');pic.src=window.smolenkaPhotoPath(hero.cover);pic.alt=hero.title;
  q('.featured-view').textContent='Смотреть серию';
  byId('featured-title').textContent=hero.title;
  q('.featured-badge').textContent=c.badge;q('.featured-badge').hidden=!c.badge;
@@ -47,7 +48,7 @@ function render(cat){
  for(const item of works.filter(w=>cat===categoryList[0]?w!==hero:w.category===cat)){
   const card=node('button','tile'),frame=node('span','frame'),im=node('img'),label=node('span','eyebrow',item.category);
   card.type='button';card.dataset.id=item.id;card.setAttribute('aria-haspopup','dialog');
-  im.alt='';im.src=item.cover;im.decoding='async';if(grid.childElementCount>2)im.loading='lazy';
+  im.alt='';im.src=window.smolenkaPhotoPath(item.cover);im.decoding='async';if(grid.childElementCount>2)im.loading='lazy';
   frame.append(im,node('span','tag',item.media.length+' кадр'+(new Intl.PluralRules('ru').select(item.media.length)==='one'?'':new Intl.PluralRules('ru').select(item.media.length)==='few'?'а':'ов')));
   card.append(frame,label,node('span','caption',item.title));
   card.onclick=()=>open(item,card);
@@ -63,17 +64,17 @@ function open(item,card){
  order(contact,item);
  thumbs.replaceChildren();
  item.media.forEach((f,i)=>{
-  const b=node('button','thumb'),im=node('img');b.type='button';im.alt='';im.src=f.src;im.loading='lazy';
+  const b=node('button','thumb'),im=node('img');b.type='button';im.alt='';im.src=window.smolenkaPhotoPath(f.src);im.loading='lazy';
   b.title=f.alt;b.setAttribute('aria-label',(i+1)+'. '+f.alt);
   b.append(im);b.onclick=()=>show(i);thumbs.append(b);
  });
- viewer.showModal();show(0);byId('close').focus({preventScroll:true});
+ viewer.showModal();show(Math.max(0,item.media.findIndex(f=>f.src===item.cover)));byId('close').focus({preventScroll:true});
 }
 function show(next){
  if(!work)return;
  index=(next+work.media.length)%work.media.length;
  const f=work.media[index],im=node('img');
- im.src=f.src;im.alt=f.alt;im.width=f.w;im.height=f.h;im.decoding='async';
+ im.src=window.smolenkaPhotoPath(f.src);im.alt=f.alt;im.width=f.w;im.height=f.h;im.decoding='async';
  im.onerror=()=>{if(stage.contains(im))stage.replaceChildren(node('p','error-note','Не удалось открыть фото.'))};
  stage.replaceChildren(im);
  byId("photo-label").textContent=f.visualization?f.alt+" · Детали уточняйте при заказе":f.alt;
@@ -82,7 +83,7 @@ function show(next){
  for(const [i,b] of [...thumbs.children].entries())b.setAttribute('aria-current',i===index?'true':'false');
  const t=thumbs.children[index];
  if(t)thumbs.scrollLeft=Math.max(0,t.offsetLeft-thumbs.offsetLeft-(thumbs.clientWidth-t.clientWidth)/2);
- const upcoming=work.media[(index+1)%work.media.length];if(upcoming!==f){const preload=new Image();preload.src=upcoming.src;}
+ const upcoming=work.media[(index+1)%work.media.length];if(upcoming!==f){const preload=new Image();preload.src=window.smolenkaPhotoPath(upcoming.src);}
 }
 byId('prev').onclick=()=>show(index-1);
 byId('next').onclick=()=>show(index+1);
@@ -106,4 +107,18 @@ for(const category of categoryList){
 }
 byId('empty').hidden=works.length>0;
 render(categoryList[0]);
-}).catch(()=>{document.getElementById('grid').textContent='Не удалось загрузить галерею. Обновите страницу.'})
+const focus=window.smolenkaPreviewFocus;
+if(focus){
+ const item=works.find(w=>w.id===focus);
+ const card=item===hero?featuredOpen:[...grid.querySelectorAll('.tile')].find(t=>t.dataset.id===focus);
+ if(item&&card)open(item,card)
+}
+window.smolenkaPreviewApplied();
+}).catch(()=>{
+ window.smolenkaPreviewError();
+ const grid=document.getElementById('grid');
+ const box=document.createElement('div');box.className='catalog-retry';box.setAttribute('role','status');
+ const msg=document.createElement('p');msg.textContent='Не удалось загрузить галерею. Проверьте подключение и повторите.';
+ const retry=document.createElement('button');retry.type='button';retry.textContent='Повторить';retry.onclick=()=>location.reload();
+ box.append(msg,retry);grid.replaceChildren(box);
+})

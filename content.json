@@ -16,7 +16,7 @@
   "badge": "ХИТ ПРОДАЖ!!!",
   "order": "Заказать сумку",
   "ask": "Спросить об изделии",
-  "channel": "telegram",
+  "channel": "max",
   "orderText": "Здравствуйте! Хочу заказать «{товар}». Подскажите, пожалуйста, наличие и стоимость.",
   "links": [
     {
@@ -40,7 +40,7 @@
     {
       "id": "max",
       "title": "MAX",
-      "url": "https:\/\/max.ru\/join\/FduUpDD0AM1X8nI7uXxVvuME5LFq-bOnTKamrgKnuXo",
+      "url": "https:\/\/max.ru\/u\/f9LHodD0cOIPcsUTIoBRPW59T2A7QlNnQYbj5jPFVEwqyEn6qC7yST8PILo",
       "hint": "",
       "enabled": true,
       "header": true,
