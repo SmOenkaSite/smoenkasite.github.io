@@ -117,9 +117,9 @@
     },
     {
       "id": "light-brooches",
-      "title": "Серебристые матрёшки",
+      "title": "Брошки с натуральными камнями ",
       "category": "Броши",
-      "description": "Светлые варианты брошей с цепочками и подвесками.",
+      "description": "Брошки матрёшки из эпоксидной смолы с натуральными камнями .",
       "media": [
         {
           "src": "studio\/light-brooches-1.webp",
@@ -154,7 +154,8 @@
           "h": 1400
         }
       ],
-      "cover": "studio\/light-brooches-1.webp"
+      "cover": "studio\/light-brooches-1.webp",
+      "promo": "Русская душа в каждой детали 🤌"
     },
     {
       "id": "botanical-decor",
