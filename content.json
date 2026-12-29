@@ -514,45 +514,10 @@
       "cover": "studio\/light-botanicals-1.webp"
     },
     {
-      "id": "pink-tray",
-      "title": "Розовое блюдо с цветочными деталями",
-      "category": "Подносы и блюда",
-      "description": "Лицевая и обратная стороны изделия.",
-      "media": [
-        {
-          "src": "studio\/pink-tray-1.webp",
-          "alt": "Розовое блюдо с цветочными деталями · Кадр 1",
-          "w": 611,
-          "h": 611,
-          "visualization": true
-        },
-        {
-          "src": "studio\/pink-tray-2.webp",
-          "alt": "Розовое блюдо с цветочными деталями · Кадр 2",
-          "w": 611,
-          "h": 611,
-          "visualization": true
-        },
-        {
-          "src": "photos\/pink-tray-01.webp",
-          "alt": "Лицевая сторона блюда",
-          "w": 787,
-          "h": 1400
-        },
-        {
-          "src": "photos\/pink-tray-02.webp",
-          "alt": "Гладкая обратная сторона",
-          "w": 787,
-          "h": 1400
-        }
-      ],
-      "cover": "studio\/pink-tray-1.webp"
-    },
-    {
       "id": "blue-decor",
       "title": "Декор в морских оттенках",
       "category": "Декор",
-      "description": "Разные формы и варианты с синим, бирюзовым и белым рисунком.",
+      "description": "Подставка из эпоксидной смолы \"море\"",
       "media": [
         {
           "src": "studio\/blue-decor-1.webp",
@@ -577,12 +542,6 @@
         {
           "src": "photos\/blue-decor-01.webp",
           "alt": "Круглый декор с рисунком волны",
-          "w": 787,
-          "h": 1400
-        },
-        {
-          "src": "photos\/blue-decor-04.webp",
-          "alt": "Голубой и тёмный варианты",
           "w": 787,
           "h": 1400
         }
